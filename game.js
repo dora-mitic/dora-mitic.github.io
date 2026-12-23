@@ -22,7 +22,7 @@ const play=k=>{if(muted())return;try{ac??=new AudioContext();ac.resume();const t
   o.frequency.setValueAtTime(from,u);o.frequency.exponentialRampToValueAtTime(to,u+len);v.gain.setValueAtTime(.0001,u);v.gain.exponentialRampToValueAtTime(vol*.22,u+.006);v.gain.exponentialRampToValueAtTime(.0001,u+len);o.connect(v).connect(ac.destination);o.start(u);o.stop(u+len+.02)}}catch{}};
 
 // ---------- things in the way ----------
-// w = width, boxes = what counts as touching it: [x, height above ground of the bottom, width, height], tag = the name shown above it, by = how it is named when it gets her, quip = what she has to say about it
+// w = width, boxes = what counts as touching it: [x, height above ground of the bottom, width, height], tag = the name shown above it, by = how it is named when it gets her, quip = what she has to say about it, quip2 = another thing she might say instead
 const line=(c,p,w=3,s=INK)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=s;c.lineWidth=w;c.stroke()};
 const dot=(c,x,y,r,f)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill()};
 const box=(c,x,y,w,h,r,f)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()};
@@ -44,7 +44,7 @@ const THINGS={
   semicolon:{w:24,boxes:[[3,0,17,44]],tag:["Missing semicolon","Točka-zarez"],by:["a missing semicolon","je ubila točka sa zarezom"],quip:["three hours for this...", "tri sata za ovo..."],draw(c){dot(c,12,-39,8,INK);dot(c,12,-15,8,RED);c.beginPath();c.moveTo(20,-15);c.quadraticCurveTo(20,-3,7,1);c.quadraticCurveTo(12,-5,11,-9);c.closePath();c.fillStyle=RED;c.fill()}},
   conflict:{w:70,boxes:[[3,0,62,28]],tag:["Merge conflict","Merge conflict"],by:["a merge conflict","je ubio merge conflict"],quip:["meet me in the middleee", "da se nađemo na polaa putaaa"],draw(c){for(let i=0;i<4;i++)line(c,[[14+i*17,-30],[2+i*17,-16],[14+i*17,-2]],5,i%2?INK:RED)}},
   build:{w:76,boxes:[[2,0,72,24]],tag:["Failed build","Pali build"],by:["a failed build","je ubio pali build"],quip:["but I only changed the README :(", "ali promijenila sam samo README :("],draw(c){line(c,[[12,-13],[64,-13]],4);for(const [i,px] of [12,38,64].entries()){dot(c,px,-13,12,i<2?INK:RED);if(i<2)line(c,[[px-5,-13],[px-1,-8.5],[px+5,-17]],2.5,PAPER);else{line(c,[[px-4,-17],[px+4,-9]],2.5,'#fff');line(c,[[px+4,-17],[px-4,-9]],2.5,'#fff')}}}},
-  tokens:{w:56,boxes:[[2,10,52,38],[8,0,14,12]],tag:['Token limit','Limit tokena'],by:['a token limit',"je ubio limit tokena"],quip:["claude??? CLAUDE???", "claude??? CLAUDE???"],draw(c){box(c,0,-50,56,40,9,INK);c.beginPath();c.moveTo(9,-13);c.lineTo(10,0);c.lineTo(25,-13);c.closePath();c.fillStyle=INK;c.fill();box(c,3,-47,50,34,6,PAPER);word(c,'0',28,-23,27,RED);box(c,9,-19.5,38,3.5,1.75,SOFT)}},
+  tokens:{w:56,boxes:[[2,10,52,38],[8,0,14,12]],tag:['Token limit','Limit tokena'],by:['a token limit',"je ubio limit tokena"],quip:["claude??? CLAUDE???", "claude??? CLAUDE???"],quip2:["et tu claude?", "et tu claude?"],draw(c){box(c,0,-50,56,40,9,INK);c.beginPath();c.moveTo(9,-13);c.lineTo(10,0);c.lineTo(25,-13);c.closePath();c.fillStyle=INK;c.fill();box(c,3,-47,50,34,6,PAPER);word(c,'0',28,-23,27,RED);box(c,9,-19.5,38,3.5,1.75,SOFT)}},
   nan:{w:58,fly:1,boxes:[[5,68,48,20]],tag:["Not a number","Nije broj"],by:["a NaN","je ubio NaN"],quip:["someone divided by zero. it was me", "netko je dijelio s nulom. ja sam"],draw(c,t){wings(c,29,-79,t);box(c,3,-91,52,26,8,INK);word(c,'NaN',29,-72,19,PAPER)}},
   email:{w:56,fly:1,boxes:[[5,68,46,22]],tag:["Professor's email","Mail profesora"],by:["an email from the professor","je ubio mail profesora"],quip:["regards :(", "lp :("],draw(c,t){wings(c,28,-82,t);
     box(c,5,-94,46,29,4,INK);box(c,7.5,-91.5,41,24,2,PAPER);line(c,[[8,-90],[28,-76],[48,-90]],2.5);dot(c,49,-93,6.5,RED);word(c,'1',49,-89,11,'#fff')}}};
@@ -74,19 +74,19 @@ const figure=(c,x,y,p,grey,sip)=>{c.save();c.translate(x,y);const L=(...i)=>line
 
 // ---------- one game ----------
 let recent=[],notes=[],banner=0; // notes float up from smashed things, the banner is the Red Bull message
-let state='ready',w=900,last=0,time=0,x,y,vy,step,dist,score,best=0,speed,rush,frenzy,safe,sipping,wait,canIn,things,cans,bits,trail,duck=false,held=false,early,from,dead,grey,cause,shown,hundred;
+let state='ready',w=900,last=0,time=0,x,y,vy,step,dist,score,best=0,speed,rush,frenzy,safe,sipping,wait,canIn,things,cans,bits,trail,duck=false,held=false,early,from,dead,grey,cause,said,shown,hundred;
 try{best=+localStorage.best||0}catch{}
 const reset=()=>{recent=[];y=0;vy=0;step=0;dist=0;score=0;speed=START;rush=0;frenzy=0;safe=0;sipping=0;wait=420;canIn=7;things=[];cans=[];bits=[];trail=[];notes=[];banner=0;early=0;dead=0;grey=0;cause='';shown=-1;hundred=0};reset();
 const words=()=>{const say=$('gsay'),b=$('gplay');$('game').hidden=state==='run';
   if(state!=='run'){const touch=matchMedia('(pointer:coarse)').matches;
     say.innerHTML=state==='ready'?`<b>${tr('You found the secret level','Tajna razina je otkrivena')}</b>${touch?tr('Tap to jump. Avoid everything except the Red Bull.','Dodir za skok. Izbjegni sve osim Red Bulla.'):tr('Space to jump, down to duck. Avoid everything except the Red Bull.','Razmaknica za skok, strelica dolje za čučanj. Izbjegni sve osim Red Bulla.')}`
-      :`<b>${tr('Dora was killed by ','Doru ')+THINGS[cause].by[+hr()]}</b><q>${THINGS[cause].quip[+hr()]}</q><span class="final">${shown>=best&&shown>0?tr('New best: ','Novi rekord: '):tr('Epochs: ','Epohe: ')}${shown}</span>`;
+      :`<b>${tr('Dora was killed by ','Doru ')+THINGS[cause].by[+hr()]}</b><q>${said[+hr()]}</q><span class="final">${shown>=best&&shown>0?tr('New best: ','Novi rekord: '):tr('Epochs: ','Epohe: ')}${shown}</span>`;
     b.textContent=state==='ready'?tr('Play','Igraj'):tr('Try again','Ponovno')}
   $('gscore').textContent=`${tr('Epoch','Epoha')} ${Math.floor(score)}`+(best?` · ${tr('best','rekord')} ${best}`:'');
   const m=$('gmute'),off=muted();m.classList.toggle('off',off);m.title=off?tr('Sound on','Uključi zvuk'):tr('Mute','Isključi zvuk');m.setAttribute('aria-label',m.title);$('gduck').textContent=tr('Duck','Čučni')};
 const start=()=>{if(state==='run'||state==='dead'&&dead<.45)return;reset();state='run';RUN.onstart?.();jump();words()};
 const jump=()=>{held=true;if(y>=0){vy=-JUMP;y=-.01;play('jump')}else early=.12}; // a press just before landing still counts
-const over=thing=>{state='dead';dead=0;from=pose(y<0?'air':duck?'duck':'run',step,0);cause=thing.kind;thing.hit=true;shown=Math.floor(score);if(shown>best){best=shown;try{localStorage.best=best}catch{}}play('crash');words();setTimeout(()=>{if(state==='dead'&&RUN.on)$('gplay').focus({preventScroll:true})},460)};
+const over=thing=>{state='dead';dead=0;from=pose(y<0?'air':duck?'duck':'run',step,0);cause=thing.kind;{const {quip,quip2}=THINGS[cause];said=quip2&&Math.random()<.5?quip2:quip}thing.hit=true;shown=Math.floor(score);if(shown>best){best=shown;try{localStorage.best=best}catch{}}play('crash');words();setTimeout(()=>{if(state==='dead'&&RUN.on)$('gplay').focus({preventScroll:true})},460)};
 const burst=(px,py,n,cols)=>{for(let i=0;i<n;i++)bits.push({x:px,y:py,vx:rnd(-60,340),vy:rnd(-420,-60),r:rnd(2.5,6),c:cols[i%cols.length],t:0})};
 
 // what may come next, by speed: easy things first, flying ones once she is warmed up
@@ -148,7 +148,7 @@ const paint=c=>{
   const warn=safe>0&&safe<1.6&&Math.floor(safe*7)%2;c.globalAlpha=warn&&!calm.matches?.55:1;
   if(state==='dead'){const e=1-(1-clamp(dead/.35,0,1))**3,to=pose('flat');figure(c,x+e*24,y,from.map((v,i)=>mix(v,to[i],e)),grey,0);
     if(dead>.35&&dead<BUBBLE)for(let i=0;i<3;i++){const a=(calm.matches?0:time*3)+i*2.1;c.globalAlpha=1;c.fillStyle=RED;c.font='20px '+HAND;c.textAlign='center';c.fillText('?',x-28+Math.cos(a)*36,-66+Math.sin(a)*7)}
-    if(dead>BUBBLE&&y>=0)bubble(c,THINGS[cause].quip[+hr()],x-24,-64,calm.matches?1:clamp((dead-BUBBLE)/.38,0,1));
+    if(dead>BUBBLE&&y>=0)bubble(c,said[+hr()],x-24,-64,calm.matches?1:clamp((dead-BUBBLE)/.38,0,1));
     if(dead>.7&&y>=0)tear(c,x-30,dead-.7)}
   else figure(c,x,y,pose(state==='ready'?'idle':y<0?'air':duck?'duck':'run',state==='ready'?(calm.matches?.7:time*9):step,sipping*3),0,sipping*3);c.globalAlpha=1};
 

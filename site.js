@@ -19,6 +19,12 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{let own;
 addEventListener('langchange',words);words();
 }
 
+// the CV menu closes after a choice, a click elsewhere or Escape
+document.querySelectorAll('.cv').forEach(d=>{
+  addEventListener('click',e=>{if(d.open&&(!d.contains(e.target)||e.target.closest('a')))d.open=false});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
+});
+
 // project pictures: hovering (or tabbing to) a project plays its gallery, leaving returns to the first picture
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.item').forEach(a=>{
   const box=a.querySelector('.show'),all=[...box.children];let i=0,timer;
