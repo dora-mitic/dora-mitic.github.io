@@ -2,7 +2,7 @@
 // (name + draw(g, t)), but functions.js never picks it at random: it can only be reached with the arrows.
 // Everything is in game units: the header is 256 high, y grows downwards, the ground is at y = 234.
 const RUN=(()=>{
-const H=256,GROUND=234,GRAVITY=2550,JUMP=765,START=325,TOP=660,FRENZY=6;
+const H=272,GROUND=250,GRAVITY=2550,JUMP=830,START=325,TOP=660,FRENZY=6;
 const RAINBOW=['#e23b4e','#f08a24','#f5c93a','#3fae6b','#3f7fd6','#8a4fc4'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),$=id=>document.getElementById(id),hr=()=>document.documentElement.lang==='hr',tr=(en,h)=>hr()?h:en;
 const rnd=(a,b)=>a+Math.random()*(b-a),mix=(a,b,k)=>a+(b-a)*k,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
