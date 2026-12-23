@@ -51,7 +51,7 @@ a:hover{text-decoration-color:currentColor}
 #game{position:absolute;z-index:2;left:50%;top:8px;width:min(520px,100%);transform:translateX(-50%);text-align:center;color:var(--second);display:grid;justify-items:center;gap:12px}
 #game[hidden],.gbar,#gduck,.hero:not(.gaming) #game{display:none}
 #game p{text-wrap:balance}#game b{display:block;font:500 24px/32px var(--serif);color:var(--ink)}
-#game q{display:block;font:400 21px/28px "Patrick Hand","Comic Sans MS",cursive;color:var(--l2);quotes:none}:root[data-theme=dark] #game q{color:#f0b9c4}
+#game q{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* drawn as a speech bubble in the game, kept here for screen readers */
 #gplay,#gduck{height:44px;padding:0 24px;border:0;border-radius:8px;background:var(--fill);color:var(--on);font:500 16px/24px "Instrument Sans",system-ui,sans-serif;cursor:pointer}#gplay:hover{background:var(--fill2)}
 .gaming .gbar{display:flex;align-items:center;gap:12px;margin-left:auto}#gscore{font:500 18px/24px var(--serif);color:var(--ink);white-space:nowrap}
 #gmute .no,#gmute.off .yes{display:none}#gmute.off .no{display:block}
@@ -155,7 +155,7 @@ section>h3{margin-top:40px;font-size:24px;line-height:32px}
  .stage{grid-template-columns:minmax(0,1fr);gap:16px}
  .face{margin-top:0;grid-row:1;grid-column:1;justify-self:center}
  .plot{height:200px}
- .fn{padding-top:0;flex-wrap:wrap}.gaming .face{opacity:1}#game{gap:8px;top:0}#game b{font-size:20px;line-height:26px}#game q{font-size:18px;line-height:22px}#game .final{display:none}.gaming .gbar{flex:1 1 60%;margin:0}
+ .fn{padding-top:0;flex-wrap:wrap}.gaming .face{opacity:1}#game{gap:8px;top:-14px}#game b{font-size:20px;line-height:26px}#game .final{display:none}.gaming .gbar{flex:1 1 60%;margin:0}
  section{padding-top:64px}
  h2{font-size:32px;line-height:40px}
  .item{grid-template-columns:minmax(0,1fr)}

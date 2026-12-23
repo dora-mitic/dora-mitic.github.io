@@ -33,20 +33,20 @@ const label=(c,s,x,y,size=15)=>{c.font=`${size*1.12}px ${HAND}`;c.textAlign='cen
 const wings=(c,x,y,t)=>{const f=Math.sin(t*14)*9;for(const s of [-1,1]){c.beginPath();c.moveTo(x+s*20,y);c.quadraticCurveTo(x+s*34,y-16-f,x+s*40,y+1-f*.8);c.quadraticCurveTo(x+s*32,y+5,x+s*20,y+9);c.fillStyle=SOFT;c.fill()}};
 const THINGS={
   // student life
-  exam:{w:44,boxes:[[3,0,38,50]],tag:["Exam","Ispit"],by:["an exam","je ubio ispit"],quip:["See you at the retake.", "Vidimo se na roku."],draw(c){c.save();c.translate(22,0);c.rotate(-.05);box(c,-15,-54,38,52,3,SOFT);box(c,-20,-52,40,52,3,INK);box(c,-17.5,-49.5,35,47,2,PAPER);line(c,[[-11,-42],[11,-42]],2.5,INK);word(c,tr('F','1'),0,-9,34,RED);c.restore()}},
-  lab:{w:60,boxes:[[4,0,52,48]],tag:['Computer lab','Labos'],by:['a computer lab',"je ubio labos"],quip:["Not my fault, the TA hates me.", "Nisam ja kriva, asistent me ne voli."],draw(c,t){box(c,4,-52,52,37,4,INK);box(c,8,-48,44,29,2,PAPER);for(const [x,y,w,f] of [[12,-42,16,RED],[17,-35,26,INK],[17,-28,14,INK]])line(c,[[x,y],[x+w,y]],3,f);if(Math.floor(t*3)%2)box(c,35,-31,4,7,0,RED);box(c,26,-15,8,8,0,INK);box(c,0,-7,60,7,2,INK)}},
-  rejection:{w:80,boxes:[[15,0,50,24],[24,24,32,20]],tag:['Rejection letter','Odbijenica'],by:['an internship rejection letter',"je ubila odbijenica za praksu"],quip:["At least I got the merch.", "Bitno da sam dobila merch."],draw(c){box(c,0,-54,80,44,3,INK);box(c,2.5,-51.5,75,40,2,PAPER);word(c,tr('Unfortunately,','Nažalost,'),40,-35,tr(12,16),RED);box(c,9,-26,62,26,4,INK);c.beginPath();c.moveTo(12,-22);c.lineTo(40,-8);c.lineTo(68,-22);c.strokeStyle=PAPER;c.lineWidth=2.5;c.stroke()}},
-  alarm:{w:44,boxes:[[4,0,36,44]],tag:["8 a.m. lecture","Predavanje u 8"],by:["an 8 a.m. lecture","je ubilo predavanje u 8"],quip:["There's a recording, right?", "Postoji snimka, zar ne?"],draw(c,t){c.save();c.translate(22,-21);c.rotate(Math.sin(t*38)*.05*(Math.sin(t*5)>0));line(c,[[-10,14],[-15,21]],4);line(c,[[10,14],[15,21]],4);for(const s of [-1,1]){c.beginPath();c.arc(s*13,-17,7.5,0,7);c.fillStyle=RED;c.fill()}dot(c,0,0,19,INK);dot(c,0,0,15,PAPER);line(c,[[0,0],[-6.5,4]],3);line(c,[[0,0],[0,-11]],2.5);dot(c,0,0,2.5,RED);c.restore()}},
-  deadline:{w:58,boxes:[[3,0,52,38]],tag:["Deadline","Rok"],by:["a deadline","je ubio rok"],quip:["At 23:58 everything was under control.", "U 23:58 sve je bilo pod kontrolom."],draw(c,t){box(c,0,-42,58,30,6,INK);box(c,10,-12,6,12,1,INK);box(c,42,-12,6,12,1,INK);word(c,Math.floor(t*2)%2?'23:59':'23 59',29,-20,19,PAPER)}},
-  integral:{w:30,boxes:[[7,0,14,54]],tag:["Integral","Integral"],by:["an integral","je ubio integral"],quip:["I forgot the + C.", "Zaboravila sam + C."],draw(c){c.beginPath();c.moveTo(28,-54);c.bezierCurveTo(22,-66,16,-58,15,-44);c.lineTo(13,-18);c.bezierCurveTo(12,-2,6,2,1,-7);c.strokeStyle=INK;c.lineWidth=5.5;c.stroke();dot(c,27,-54,3.8,INK);dot(c,3,-7,3.8,INK)}},
+  exam:{w:44,boxes:[[3,0,38,50]],tag:["Exam","Ispit"],by:["an exam","je ubio ispit"],quip:["no escaping the retake now", "ne gine mi rok"],draw(c){c.save();c.translate(22,0);c.rotate(-.05);box(c,-15,-54,38,52,3,SOFT);box(c,-20,-52,40,52,3,INK);box(c,-17.5,-49.5,35,47,2,PAPER);line(c,[[-11,-42],[11,-42]],2.5,INK);word(c,tr('F','1'),0,-9,34,RED);c.restore()}},
+  lab:{w:60,boxes:[[4,0,52,48]],tag:['Computer lab','Labos'],by:['a computer lab',"je ubio labos"],quip:["the TA was way too strict", "ma asistent prestrogo pitao"],draw(c,t){box(c,4,-52,52,37,4,INK);box(c,8,-48,44,29,2,PAPER);for(const [x,y,w,f] of [[12,-42,16,RED],[17,-35,26,INK],[17,-28,14,INK]])line(c,[[x,y],[x+w,y]],3,f);if(Math.floor(t*3)%2)box(c,35,-31,4,7,0,RED);box(c,26,-15,8,8,0,INK);box(c,0,-7,60,7,2,INK)}},
+  rejection:{w:80,boxes:[[15,0,50,24],[24,24,32,20]],tag:['Rejection letter','Odbijenica'],by:['an internship rejection letter',"je ubila odbijenica za praksu"],quip:["at least I got the merch", "bitno da sam dobila merch"],draw(c){box(c,0,-54,80,44,3,INK);box(c,2.5,-51.5,75,40,2,PAPER);word(c,tr('Unfortunately,','Nažalost,'),40,-35,tr(12,16),RED);box(c,9,-26,62,26,4,INK);c.beginPath();c.moveTo(12,-22);c.lineTo(40,-8);c.lineTo(68,-22);c.strokeStyle=PAPER;c.lineWidth=2.5;c.stroke()}},
+  alarm:{w:44,boxes:[[4,0,36,44]],tag:["8 a.m. lecture","Predavanje u 8"],by:["an 8 a.m. lecture","je ubilo predavanje u 8"],quip:["it's recorded, right?", "ima snimljeno jel?"],draw(c,t){c.save();c.translate(22,-21);c.rotate(Math.sin(t*38)*.05*(Math.sin(t*5)>0));line(c,[[-10,14],[-15,21]],4);line(c,[[10,14],[15,21]],4);for(const s of [-1,1]){c.beginPath();c.arc(s*13,-17,7.5,0,7);c.fillStyle=RED;c.fill()}dot(c,0,0,19,INK);dot(c,0,0,15,PAPER);line(c,[[0,0],[-6.5,4]],3);line(c,[[0,0],[0,-11]],2.5);dot(c,0,0,2.5,RED);c.restore()}},
+  deadline:{w:58,boxes:[[3,0,52,38]],tag:["Deadline","Rok"],by:["a deadline","je ubio rok"],quip:["plenty of time, they said", "stignese rekli su"],draw(c,t){box(c,0,-42,58,30,6,INK);box(c,10,-12,6,12,1,INK);box(c,42,-12,6,12,1,INK);word(c,Math.floor(t*2)%2?'23:59':'23 59',29,-20,19,PAPER)}},
+  integral:{w:30,boxes:[[7,0,14,54]],tag:["Integral","Integral"],by:["an integral","je ubio integral"],quip:["what is this, calc 2", "šta je ovo, matan2"],draw(c){c.beginPath();c.moveTo(28,-54);c.bezierCurveTo(22,-66,16,-58,15,-44);c.lineTo(13,-18);c.bezierCurveTo(12,-2,6,2,1,-7);c.strokeStyle=INK;c.lineWidth=5.5;c.stroke();dot(c,27,-54,3.8,INK);dot(c,3,-7,3.8,INK)}},
   // engineer life
-  error:{w:58,boxes:[[3,0,52,42]],tag:["Error","Greška"],by:["an unknown error","je ubila nepoznata greška"],quip:["It works on my machine.", "Na mom računalu radi."],draw(c){box(c,0,-46,58,46,5,INK);box(c,3,-33,52,30,2,PAPER);line(c,[[47,-42],[52,-37]],2,PAPER);line(c,[[52,-42],[47,-37]],2,PAPER);c.beginPath();c.moveTo(29,-31);c.lineTo(42,-7);c.lineTo(16,-7);c.closePath();c.fillStyle=RED;c.fill();line(c,[[29,-23],[29,-16]],3,'#fff');dot(c,29,-11,1.8,'#fff')}},
-  semicolon:{w:24,boxes:[[3,0,17,44]],tag:["Missing semicolon","Točka-zarez"],by:["a missing semicolon","je ubila točka sa zarezom"],quip:["Three hours. One character.", "Tri sata. Jedan znak."],draw(c){dot(c,12,-39,8,INK);dot(c,12,-15,8,RED);c.beginPath();c.moveTo(20,-15);c.quadraticCurveTo(20,-3,7,1);c.quadraticCurveTo(12,-5,11,-9);c.closePath();c.fillStyle=RED;c.fill()}},
-  conflict:{w:70,boxes:[[3,0,62,28]],tag:["Merge conflict","Merge conflict"],by:["a merge conflict","je ubio merge conflict"],quip:["I accepted both changes. Now nothing works.", "Prihvatila sam obje verzije. Sad ništa ne radi."],draw(c){for(let i=0;i<4;i++)line(c,[[14+i*17,-30],[2+i*17,-16],[14+i*17,-2]],5,i%2?INK:RED)}},
-  build:{w:76,boxes:[[2,0,72,24]],tag:["Failed build","Pali build"],by:["a failed build","je ubio pali build"],quip:["But I only changed the README.", "Ali promijenila sam samo README."],draw(c){line(c,[[12,-13],[64,-13]],4);for(const [i,px] of [12,38,64].entries()){dot(c,px,-13,12,i<2?INK:RED);if(i<2)line(c,[[px-5,-13],[px-1,-8.5],[px+5,-17]],2.5,PAPER);else{line(c,[[px-4,-17],[px+4,-9]],2.5,'#fff');line(c,[[px+4,-17],[px-4,-9]],2.5,'#fff')}}}},
+  error:{w:58,boxes:[[3,0,52,42]],tag:["Error","Greška"],by:["an unknown error","je ubila nepoznata greška"],quip:["works on my machine", "na mom kompu radi"],draw(c){box(c,0,-46,58,46,5,INK);box(c,3,-33,52,30,2,PAPER);line(c,[[47,-42],[52,-37]],2,PAPER);line(c,[[52,-42],[47,-37]],2,PAPER);c.beginPath();c.moveTo(29,-31);c.lineTo(42,-7);c.lineTo(16,-7);c.closePath();c.fillStyle=RED;c.fill();line(c,[[29,-23],[29,-16]],3,'#fff');dot(c,29,-11,1.8,'#fff')}},
+  semicolon:{w:24,boxes:[[3,0,17,44]],tag:["Missing semicolon","Točka-zarez"],by:["a missing semicolon","je ubila točka sa zarezom"],quip:["three hours for this...", "tri sata za ovo..."],draw(c){dot(c,12,-39,8,INK);dot(c,12,-15,8,RED);c.beginPath();c.moveTo(20,-15);c.quadraticCurveTo(20,-3,7,1);c.quadraticCurveTo(12,-5,11,-9);c.closePath();c.fillStyle=RED;c.fill()}},
+  conflict:{w:70,boxes:[[3,0,62,28]],tag:["Merge conflict","Merge conflict"],by:["a merge conflict","je ubio merge conflict"],quip:["meet me in the middleee", "da se nađemo na polaa putaaa"],draw(c){for(let i=0;i<4;i++)line(c,[[14+i*17,-30],[2+i*17,-16],[14+i*17,-2]],5,i%2?INK:RED)}},
+  build:{w:76,boxes:[[2,0,72,24]],tag:["Failed build","Pali build"],by:["a failed build","je ubio pali build"],quip:["but I only changed the README :(", "ali promijenila sam samo README :("],draw(c){line(c,[[12,-13],[64,-13]],4);for(const [i,px] of [12,38,64].entries()){dot(c,px,-13,12,i<2?INK:RED);if(i<2)line(c,[[px-5,-13],[px-1,-8.5],[px+5,-17]],2.5,PAPER);else{line(c,[[px-4,-17],[px+4,-9]],2.5,'#fff');line(c,[[px+4,-17],[px-4,-9]],2.5,'#fff')}}}},
   tokens:{w:56,boxes:[[2,10,52,38],[8,0,14,12]],tag:['Token limit','Limit tokena'],by:['a token limit',"je ubio limit tokena"],quip:["claude??? CLAUDE???", "claude??? CLAUDE???"],draw(c){box(c,0,-50,56,40,9,INK);c.beginPath();c.moveTo(9,-13);c.lineTo(10,0);c.lineTo(25,-13);c.closePath();c.fillStyle=INK;c.fill();box(c,3,-47,50,34,6,PAPER);word(c,'0',28,-23,27,RED);box(c,9,-19.5,38,3.5,1.75,SOFT)}},
-  nan:{w:58,fly:1,boxes:[[5,68,48,20]],tag:["Not a number","Nije broj"],by:["a NaN","je ubio NaN"],quip:["Someone divided by zero. It was me.", "Netko je dijelio s nulom. Ja sam."],draw(c,t){wings(c,29,-79,t);box(c,3,-91,52,26,8,INK);word(c,'NaN',29,-72,19,PAPER)}},
-  email:{w:56,fly:1,boxes:[[5,68,46,22]],tag:["Professor's email","Mail profesora"],by:["an email from the professor","je ubio mail profesora"],quip:["It just said: see comments.", "Pisalo je samo: vidi komentare."],draw(c,t){wings(c,28,-82,t);
+  nan:{w:58,fly:1,boxes:[[5,68,48,20]],tag:["Not a number","Nije broj"],by:["a NaN","je ubio NaN"],quip:["someone divided by zero. it was me", "netko je dijelio s nulom. ja sam"],draw(c,t){wings(c,29,-79,t);box(c,3,-91,52,26,8,INK);word(c,'NaN',29,-72,19,PAPER)}},
+  email:{w:56,fly:1,boxes:[[5,68,46,22]],tag:["Professor's email","Mail profesora"],by:["an email from the professor","je ubio mail profesora"],quip:["regards :(", "lp :("],draw(c,t){wings(c,28,-82,t);
     box(c,5,-94,46,29,4,INK);box(c,7.5,-91.5,41,24,2,PAPER);line(c,[[8,-90],[28,-76],[48,-90]],2.5);dot(c,49,-93,6.5,RED);word(c,'1',49,-89,11,'#fff')}}};
 // everything is drawn a third bigger than it was designed, growing from the ground (or, for flying things, from the height she ducks under)
 const BIG=1.32;for(const k of Object.values(THINGS)){k.from=k.fly?68:0;k.w*=BIG;k.boxes=k.boxes.map(([x,y,w,h])=>[x*BIG,k.from+(y-k.from)*BIG,w*BIG,h*BIG])}
@@ -73,6 +73,7 @@ const figure=(c,x,y,p,grey,sip)=>{c.save();c.translate(x,y);const L=(...i)=>line
   if(sip>0){L(2,12,14);can(c,p[14]+3,p[15]-4,-1.1*Math.min(1,sip*2),.72)}c.restore()};
 
 // ---------- one game ----------
+let sketchy=false; // which of the two speech bubbles she gets, picked at every fall
 let recent=[],notes=[],banner=0; // notes float up from smashed things, the banner is the Red Bull message
 let state='ready',w=900,last=0,time=0,x,y,vy,step,dist,score,best=0,speed,rush,frenzy,safe,sipping,wait,canIn,things,cans,bits,trail,duck=false,held=false,early,from,dead,grey,cause,shown,hundred;
 try{best=+localStorage.best||0}catch{}
@@ -86,7 +87,7 @@ const words=()=>{const say=$('gsay'),b=$('gplay');$('game').hidden=state==='run'
   const m=$('gmute'),off=muted();m.classList.toggle('off',off);m.title=off?tr('Sound on','Uključi zvuk'):tr('Mute','Isključi zvuk');m.setAttribute('aria-label',m.title);$('gduck').textContent=tr('Duck','Čučni')};
 const start=()=>{if(state==='run'||state==='dead'&&dead<.45)return;reset();state='run';RUN.onstart?.();jump();words()};
 const jump=()=>{held=true;if(y>=0){vy=-JUMP;y=-.01;play('jump')}else early=.12}; // a press just before landing still counts
-const over=thing=>{state='dead';dead=0;from=pose(y<0?'air':duck?'duck':'run',step,0);cause=thing.kind;thing.hit=true;shown=Math.floor(score);if(shown>best){best=shown;try{localStorage.best=best}catch{}}play('crash');words();setTimeout(()=>{if(state==='dead'&&RUN.on)$('gplay').focus({preventScroll:true})},460)};
+const over=thing=>{state='dead';sketchy=Math.random()<.5;dead=0;from=pose(y<0?'air':duck?'duck':'run',step,0);cause=thing.kind;thing.hit=true;shown=Math.floor(score);if(shown>best){best=shown;try{localStorage.best=best}catch{}}play('crash');words();setTimeout(()=>{if(state==='dead'&&RUN.on)$('gplay').focus({preventScroll:true})},460)};
 const burst=(px,py,n,cols)=>{for(let i=0;i<n;i++)bits.push({x:px,y:py,vx:rnd(-60,340),vy:rnd(-420,-60),r:rnd(2.5,6),c:cols[i%cols.length],t:0})};
 
 // what may come next, by speed: easy things first, flying ones once she is warmed up
@@ -116,6 +117,23 @@ const move=dt=>{time+=dt;
   trail.unshift([dx,(duck&&y>=0?-18:y-40)]);let sum=0,i=0;for(;i<trail.length&&sum<x+60;i++)sum+=trail[i][0];trail.length=i};
 
 const hill=(c,shift,h,every,colour,a)=>{c.globalAlpha=a;c.beginPath();c.moveTo(0,0);const o=((shift%every)+every)%every;for(let px=0;px<=w+8;px+=8){let s=0;for(let k=-1;k<=w/every+1;k++){const u=(px-(k*every-o+every/2))/(every*.17);s+=Math.exp(-u*u/2)}c.lineTo(px,-h*s)}c.lineTo(w+8,0);c.closePath();c.fillStyle=colour;c.fill();c.globalAlpha=1};
+// what she has to say about it: a speech bubble that pops up out of her head at (px, py), t = 0 to 1 is the pop
+const BUBBLE=.95; // seconds after the fall
+const bubble=(c,s,px,py,t)=>{c.save();c.font=`${20*1.12}px ${HAND}`;c.textAlign='left';
+  const lines=[''],max=w-52;for(const word of s.split(' ')){const l=lines.at(-1),n=l?l+' '+word:word;if(l&&c.measureText(n).width>max)lines.push(word);else lines[lines.length-1]=n}
+  const bw=Math.max(...lines.map(l=>c.measureText(l).width))+32,bh=lines.length*25+17,L=clamp(px-36,8,Math.max(8,w-8-bw))-px,T=-12-bh,R=L+bw,B=-12,q=17,e=1+2.7*(t-1)**3+1.7*(t-1)**2; // a little too big, then just right
+  c.translate(px,py);c.scale(e,e);c.fillStyle='#fff';
+  if(sketchy){ // like a pen sketch: drawn twice, never quite the same
+    const d=(j,k)=>new Path2D(`M${L+14+j} ${T+k}Q${L+bw/2} ${T-4-k} ${R-12} ${T+j}Q${R+4} ${T+2} ${R+j} ${T+bh/2}Q${R+1} ${B+k} ${R-16} ${B-j}L10 ${B+k}L${j} 0L-7 ${B-k}L${Math.min(-8,L+12)} ${B+j}Q${L-4} ${B-1} ${L+k} ${T+bh/2}Q${L-2} ${T+1} ${L+14+j} ${T+k}Z`);
+    c.fill(d(0,0));c.strokeStyle='#6b1a2f';c.lineWidth=2;c.stroke(d(0,0));c.lineWidth=1.3;c.stroke(d(2,-2))}
+  else{ // the classic one
+    const p=new Path2D(`M${L+q} ${T}H${R-q}Q${R} ${T} ${R} ${T+q}V${B-q}Q${R} ${B} ${R-q} ${B}H9Q3 -5 0 0Q-6 -4 -9 ${B}H${Math.min(-9,L+q)}Q${L} ${B} ${L} ${B-q}V${T+q}Q${L} ${T} ${L+q} ${T}Z`);
+    c.strokeStyle=RED;c.lineWidth=5;c.stroke(p);c.fill(p)}
+  c.fillStyle='#3a0d19';lines.forEach((l,i)=>c.fillText(l,L+16,T+27+i*25));c.restore()};
+// one small tear, from her lower eye down to the ground
+const tear=(c,px,age)=>{const p=calm.matches?.45:(age%2.1)/2.1,grow=clamp(p/.3,0,1),fall=clamp((p-.3)/.4,0,1)**2,end=clamp((p-.72)/.28,0,1),yy=mix(-15,-2,fall);
+  if(end>0){c.globalAlpha=1-end;c.beginPath();c.ellipse(px,-.5,3+end*8,1.2+end*1.6,0,0,7);c.fillStyle='#4aa8e0';c.fill();c.globalAlpha=1;return}
+  const s=1.15*grow;c.save();c.translate(px,yy);c.scale(s,s);const d=new Path2D('M0 -7C2 -3 4.2 -1 4.2 1.8A4.2 4.2 0 0 1 -4.2 1.8C-4.2 -1 -2 -3 0 -7Z');c.strokeStyle='#fff';c.lineWidth=2;c.stroke(d);c.fillStyle='#4aa8e0';c.fill(d);dot(c,-1.3,1.6,1.1,'#fff');c.restore()};
 const paint=c=>{
   // hills are bell curves; in a frenzy a rainbow comes up behind them
   if(rush>.01){const R=Math.min(w*.34,267);c.save();c.beginPath();c.rect(0,-GROUND,w,GROUND);c.clip();c.lineWidth=10.5;RAINBOW.forEach((s,i)=>{c.globalAlpha=.55*rush;c.beginPath();c.arc(w*.6,mix(R+10,60,rush),R-i*10,Math.PI,0);c.strokeStyle=s;c.stroke()});c.restore()}
@@ -133,7 +151,9 @@ const paint=c=>{
   // she blinks when the invincibility is about to end
   const warn=safe>0&&safe<1.6&&Math.floor(safe*7)%2;c.globalAlpha=warn&&!calm.matches?.55:1;
   if(state==='dead'){const e=1-(1-clamp(dead/.35,0,1))**3,to=pose('flat');figure(c,x+e*24,y,from.map((v,i)=>mix(v,to[i],e)),grey,0);
-    if(dead>.35)for(let i=0;i<3;i++){const a=(calm.matches?0:time*3)+i*2.1;c.globalAlpha=1;c.fillStyle=RED;c.font='20px '+HAND;c.textAlign='center';c.fillText('?',x-28+Math.cos(a)*36,-66+Math.sin(a)*7)}}
+    if(dead>.35&&dead<BUBBLE)for(let i=0;i<3;i++){const a=(calm.matches?0:time*3)+i*2.1;c.globalAlpha=1;c.fillStyle=RED;c.font='20px '+HAND;c.textAlign='center';c.fillText('?',x-28+Math.cos(a)*36,-66+Math.sin(a)*7)}
+    if(dead>BUBBLE&&y>=0)bubble(c,THINGS[cause].quip[+hr()],x-24,-64,calm.matches?1:clamp((dead-BUBBLE)/.38,0,1));
+    if(dead>.7&&y>=0)tear(c,x-30,dead-.7)}
   else figure(c,x,y,pose(state==='ready'?'idle':y<0?'air':duck?'duck':'run',state==='ready'?(calm.matches?.7:time*9):step,sipping*3),0,sipping*3);c.globalAlpha=1};
 
 const RUN={id:'run',game:true,on:false,name:{en:'Run, Dora',hr:'Trči, Dora'},
