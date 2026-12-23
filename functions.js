@@ -3,9 +3,9 @@
 // g: w, h = canvas size (the whole screen width), x0..x1 = the text column left of the photo, at = [left, right] of the photo, face = the same, but empty on phones where the photo sits above.
 {
 // the drawing colours come from the theme in site.css
-let WINE,RED,LIT,FAINT,PAPER,TEXT,PALE,BRAID,FIELD;
+let WINE,RED,LIT,FAINT,PAPER,TEXT,PALE,FIELD;
 const colours=()=>{const s=getComputedStyle(document.documentElement),v=k=>s.getPropertyValue('--'+k).trim(),rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));
-  WINE=v('l1');RED=v('l2');LIT=v('lit');FAINT=WINE+'55';PAPER=document.documentElement.dataset.theme==='dark'?v('plane'):'#ffffff';TEXT=v('second');PALE=v('dot');BRAID=[WINE,v('b2'),RED,v('b4')];FIELD=[rgb(v('field1')),rgb(v('field'))]};
+  WINE=v('l1');RED=v('l2');LIT=v('lit');FAINT=WINE+'55';PAPER=document.documentElement.dataset.theme==='dark'?v('plane'):'#ffffff';TEXT=v('second');PALE=v('dot');FIELD=[rgb(v('field1')),rgb(v('field'))]};
 colours();
 const T=(en,hr)=>({en,hr});
 
@@ -49,19 +49,6 @@ const lang=()=>document.documentElement.lang;
 const row=g=>{const R=g.face?106:80,gap=g.face?24:16,step=2*R+gap,mid=(g.at[0]+g.at[1])/2,side=g.face?(g.at[1]-g.at[0])/2+gap+R:step,o=g.face?[]:[mid];
   for(let x=mid-side;x+R>0;x-=step)o.unshift(x);for(let x=mid+side;x-R<g.w;x+=step)o.push(x);
   const first=o.findIndex(x=>x-R>=0);return o.map((x,i)=>[x,R,(i-first+6)%6])};
-
-// a random braid word for n strands, as columns of [i, sign] crossings that do not touch each other (i counts from 0).
-// sign +1: the upper strand goes over. A crossing never directly undoes the one before it.
-const WORDS={},braid=n=>WORDS[n]??=(()=>{const cols=[],last=Array(n-1).fill(0),idle=Array(n-1).fill(0);let before=[];
-  for(let k=0;k<120;k++){const col=[],order=[...Array(n-1).keys()].map(i=>[Math.random()-idle[i]*.4,i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
-    for(const i of order){if(col.some(([j])=>Math.abs(i-j)<2))continue;const twist=before.includes(i);if(Math.random()>(twist?.2:idle[i]>1?1:.7))continue;
-      col.push([i,last[i]||(Math.random()<.5?1:-1)])}
-    if(!col.length){k--;continue}
-    for(const [i,s] of col){last[i]=s;if(i)last[i-1]=0;if(i<n-2)last[i+1]=0}
-    before=col.map(c=>c[0]);idle.forEach((_,i)=>idle[i]=before.includes(i)?0:idle[i]+1);cols.push(col.sort((a,b)=>a[0]-b[0]))}
-  return cols})();
-// which strand sits at which position just before column k
-const ORDERS=[],order=(n,k)=>{if(!ORDERS.length)ORDERS.push([...Array(n).keys()]);for(let j=ORDERS.length;j<=k;j++){const a=[...ORDERS[j-1]],w=braid(n);for(const [i] of w[(j-1)%w.length])[a[i],a[i+1]]=[a[i+1],a[i]];ORDERS.push(a)}return ORDERS[k]};
 
 const $=id=>document.getElementById(id),cv=$('plot'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -108,15 +95,6 @@ const F=[
 // every point n on a circle is joined to k·n; k glides from one whole number to the next, so each figure unfolds into the next one
 {id:'cardioid',lead:2.5,name:T('Cardioid','Kardioida'),draw(g,t){const p=glide(t,[[2],[3],[4],[3]],3,7)[0],c=g.c;row(g).forEach(([cx,R,i])=>{const k=p+i;c.beginPath();for(let j=0;j<144;j++){const a=2*Math.PI*j/144+Math.PI,b=(a-Math.PI)*k+Math.PI;c.moveTo(cx+R*Math.cos(a),g.h/2+R*Math.sin(a));c.lineTo(cx+R*Math.cos(b),g.h/2+R*Math.sin(b))}
    c.globalAlpha=.55;c.strokeStyle=i%2?RED:WINE;c.lineWidth=.8;c.stroke();c.globalAlpha=1;c.beginPath();c.arc(cx,g.h/2,R,0,7);c.lineWidth=1.5;c.stroke()})}},
-
-// four strands, woven differently on every visit, drifting left to right. New crossings come in from the left
-{id:'braid',name:T('Braid group','Grupa pletenica'),draw(g,t){const n=4,c=g.c,gap=Math.min(56,(g.h-28)/(n-1)),cw=gap*1.5,lw=10,Y=i=>g.h/2+(i-(n-1)/2)*gap,COL=BRAID,word=braid(n),off=t*20;
-  const strand=(x,a,b,s,over)=>{const path=()=>{c.beginPath();c.moveTo(x-.5,Y(b));c.bezierCurveTo(x+cw/2,Y(b),x+cw/2,Y(a),x+cw+.5,Y(a))};
-    // cut a gap in the strand below, so the grid shows through it
-    if(over){path();c.globalCompositeOperation='destination-out';c.lineWidth=lw+8;c.stroke();c.globalCompositeOperation='source-over'}path();c.strokeStyle=COL[s];c.lineWidth=lw;c.stroke()};
-  for(let k=Math.floor(off/cw);;k++){const x=g.w-(k+1)*cw+off;if(x+cw<0)break;const at=order(n,k),busy=new Set();
-    for(const [i,s] of word[k%word.length]){const up=at[i],low=at[i+1];busy.add(i).add(i+1);if(s<0){strand(x,i,i+1,up);strand(x,i+1,i,low,true)}else{strand(x,i+1,i,low);strand(x,i,i+1,up,true)}}
-    for(let i=0;i<n;i++)if(!busy.has(i))strand(x,i,i,at[i])}}},
 
 {id:'binomial',lead:2,name:T('Binomial distribution','Binomna distribucija'),draw(g,t){const p=glide(t,[[.7],[.5],[.25],[.5]],2.5,3.5)[0],x0=Math.min(32,g.x0),W=g.x1-x0,bw=W/(N+1),base=g.h-24,P=CHOOSE.map((_,k)=>binom(k,p)),top=Math.max(...P),peak=.24,fs=bw>22?1:4;
   P.forEach((v,k)=>{const x=x0+k*bw,h=v/peak*(base-12);g.bar(x+2,base-h,bw-4,h,WINE,.25+.75*v/top);if(k%fs===0)g.text(k,x+bw/2,g.h-6)});g.line([[x0,base],[g.x1,base]],FAINT,1)}},
