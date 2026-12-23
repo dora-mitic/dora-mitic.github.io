@@ -73,7 +73,6 @@ const figure=(c,x,y,p,grey,sip)=>{c.save();c.translate(x,y);const L=(...i)=>line
   if(sip>0){L(2,12,14);can(c,p[14]+3,p[15]-4,-1.1*Math.min(1,sip*2),.72)}c.restore()};
 
 // ---------- one game ----------
-let sketchy=false; // which of the two speech bubbles she gets, picked at every fall
 let recent=[],notes=[],banner=0; // notes float up from smashed things, the banner is the Red Bull message
 let state='ready',w=900,last=0,time=0,x,y,vy,step,dist,score,best=0,speed,rush,frenzy,safe,sipping,wait,canIn,things,cans,bits,trail,duck=false,held=false,early,from,dead,grey,cause,shown,hundred;
 try{best=+localStorage.best||0}catch{}
@@ -87,7 +86,7 @@ const words=()=>{const say=$('gsay'),b=$('gplay');$('game').hidden=state==='run'
   const m=$('gmute'),off=muted();m.classList.toggle('off',off);m.title=off?tr('Sound on','Uključi zvuk'):tr('Mute','Isključi zvuk');m.setAttribute('aria-label',m.title);$('gduck').textContent=tr('Duck','Čučni')};
 const start=()=>{if(state==='run'||state==='dead'&&dead<.45)return;reset();state='run';RUN.onstart?.();jump();words()};
 const jump=()=>{held=true;if(y>=0){vy=-JUMP;y=-.01;play('jump')}else early=.12}; // a press just before landing still counts
-const over=thing=>{state='dead';sketchy=Math.random()<.5;dead=0;from=pose(y<0?'air':duck?'duck':'run',step,0);cause=thing.kind;thing.hit=true;shown=Math.floor(score);if(shown>best){best=shown;try{localStorage.best=best}catch{}}play('crash');words();setTimeout(()=>{if(state==='dead'&&RUN.on)$('gplay').focus({preventScroll:true})},460)};
+const over=thing=>{state='dead';dead=0;from=pose(y<0?'air':duck?'duck':'run',step,0);cause=thing.kind;thing.hit=true;shown=Math.floor(score);if(shown>best){best=shown;try{localStorage.best=best}catch{}}play('crash');words();setTimeout(()=>{if(state==='dead'&&RUN.on)$('gplay').focus({preventScroll:true})},460)};
 const burst=(px,py,n,cols)=>{for(let i=0;i<n;i++)bits.push({x:px,y:py,vx:rnd(-60,340),vy:rnd(-420,-60),r:rnd(2.5,6),c:cols[i%cols.length],t:0})};
 
 // what may come next, by speed: easy things first, flying ones once she is warmed up
@@ -121,14 +120,11 @@ const hill=(c,shift,h,every,colour,a)=>{c.globalAlpha=a;c.beginPath();c.moveTo(0
 const BUBBLE=.95; // seconds after the fall
 const bubble=(c,s,px,py,t)=>{c.save();c.font=`${20*1.12}px ${HAND}`;c.textAlign='left';
   const lines=[''],max=w-52;for(const word of s.split(' ')){const l=lines.at(-1),n=l?l+' '+word:word;if(l&&c.measureText(n).width>max)lines.push(word);else lines[lines.length-1]=n}
-  const bw=Math.max(...lines.map(l=>c.measureText(l).width))+32,bh=lines.length*25+17,L=clamp(px-36,8,Math.max(8,w-8-bw))-px,T=-12-bh,R=L+bw,B=-12,q=17,e=1+2.7*(t-1)**3+1.7*(t-1)**2; // a little too big, then just right
+  const bw=Math.max(...lines.map(l=>c.measureText(l).width))+32,bh=lines.length*25+17,L=clamp(px-36,8,Math.max(8,w-8-bw))-px,T=-12-bh,R=L+bw,B=-12,e=1+2.7*(t-1)**3+1.7*(t-1)**2; // a little too big, then just right
   c.translate(px,py);c.scale(e,e);c.fillStyle='#fff';
-  if(sketchy){ // like a pen sketch: drawn twice, never quite the same
-    const d=(j,k)=>new Path2D(`M${L+14+j} ${T+k}Q${L+bw/2} ${T-4-k} ${R-12} ${T+j}Q${R+4} ${T+2} ${R+j} ${T+bh/2}Q${R+1} ${B+k} ${R-16} ${B-j}L10 ${B+k}L${j} 0L-7 ${B-k}L${Math.min(-8,L+12)} ${B+j}Q${L-4} ${B-1} ${L+k} ${T+bh/2}Q${L-2} ${T+1} ${L+14+j} ${T+k}Z`);
-    c.fill(d(0,0));c.strokeStyle='#6b1a2f';c.lineWidth=2;c.stroke(d(0,0));c.lineWidth=1.3;c.stroke(d(2,-2))}
-  else{ // the classic one
-    const p=new Path2D(`M${L+q} ${T}H${R-q}Q${R} ${T} ${R} ${T+q}V${B-q}Q${R} ${B} ${R-q} ${B}H9Q3 -5 0 0Q-6 -4 -9 ${B}H${Math.min(-9,L+q)}Q${L} ${B} ${L} ${B-q}V${T+q}Q${L} ${T} ${L+q} ${T}Z`);
-    c.strokeStyle=RED;c.lineWidth=5;c.stroke(p);c.fill(p)}
+  // like a pen sketch: drawn twice, never quite the same
+  const d=(j,k)=>new Path2D(`M${L+14+j} ${T+k}Q${L+bw/2} ${T-4-k} ${R-12} ${T+j}Q${R+4} ${T+2} ${R+j} ${T+bh/2}Q${R+1} ${B+k} ${R-16} ${B-j}L10 ${B+k}L${j} 0L-7 ${B-k}L${Math.min(-8,L+12)} ${B+j}Q${L-4} ${B-1} ${L+k} ${T+bh/2}Q${L-2} ${T+1} ${L+14+j} ${T+k}Z`);
+  c.fill(d(0,0));c.strokeStyle=RED;c.lineWidth=2.4;c.stroke(d(0,0));c.lineWidth=1.5;c.stroke(d(2,-2));
   c.fillStyle='#3a0d19';lines.forEach((l,i)=>c.fillText(l,L+16,T+27+i*25));c.restore()};
 // one small tear, from her lower eye down to the ground
 const tear=(c,px,age)=>{const p=calm.matches?.45:(age%2.1)/2.1,grow=clamp(p/.3,0,1),fall=clamp((p-.3)/.4,0,1)**2,end=clamp((p-.72)/.28,0,1),yy=mix(-15,-2,fall);
