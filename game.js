@@ -152,7 +152,7 @@ const paint=c=>{
     if(dead>.7&&y>=0)tear(c,x-30,dead-.7)}
   else figure(c,x,y,pose(state==='ready'?'idle':y<0?'air':duck?'duck':'run',state==='ready'?(calm.matches?.7:time*9):step,sipping*3),0,sipping*3);c.globalAlpha=1};
 
-const RUN={id:'run',game:true,on:false,name:{en:'Run, Dora',hr:'Trči, Dora'},
+const RUN={id:'run',game:true,on:false,name:{en:'Run, Dora!',hr:'Trči, Dora!'},
   draw(g,t){const k=g.h/H;w=g.w/k;x=Math.max(74,Math.min(g.x0/k+60,w*.24));let dt=clamp(t-last,0,.05);last=t;for(;dt>0;dt-=1/120)move(Math.min(dt,1/120));
     if(state==='run')$('gscore').textContent=`${tr('Epoch','Epoha')} ${Math.floor(score)}`+(best?` · ${tr('best','rekord')} ${best}`:'');
     const c=g.c;c.save();c.scale(k,k);c.translate(0,GROUND);c.lineCap=c.lineJoin='round';paint(c);c.restore()},
