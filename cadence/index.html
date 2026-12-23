@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- only this site's own scripts may run; the sha256 is of the inline script below, so update it if that script changes -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zt4ykWTAswvJvAIgKpu8Jc+T5fUzGqEC4MVA7t4O4pw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cadence, Dora Mitić</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A music-reading app that listens while you play.">
+<meta property="og:title" content="Cadence, Dora Mitić">
+<meta property="og:description" content="A music-reading app that listens while you play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236b1a2f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22.4' cy='9.6' r='3.5' fill='%23dba3b0'/%3E%3C/svg%3E">
+<script>
+{let l;try{l=localStorage.lang}catch{}
+l=new URLSearchParams(location.search).get('lang')||l||(/^hr/i.test(navigator.language)?'hr':'en');
+document.documentElement.lang=l==='hr'?'hr':'en';
+let t;try{t=localStorage.theme}catch{}
+t=new URLSearchParams(location.search).get('theme')||t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=STIX+Two+Text:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a href="../index.html">← Dora Mitić</a><div class="lang" role="group" aria-label="Theme and language / Tema i jezik"><button type="button" id="theme"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="moon" d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3z"/><g class="sun"><circle cx="10" cy="10" r="3.25"/><path d="M10 2v1.75M10 16.25V18M2 10h1.75M16.25 10H18M4.35 4.35l1.2 1.2M14.45 14.45l1.2 1.2M4.35 15.65l1.2-1.2M14.45 5.55l1.2-1.2"/></g></svg></button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="hr" aria-label="Hrvatski">HR</button></div></div>
+  <h1>Cadence</h1>
+  <p class="lead"><span lang="en">An app for learning to read sheet music and play it on a synth. You see a note, you play it, and Cadence tells you how it went.</span><span lang="hr">Aplikacija za učenje čitanja nota i sviranje na synthu. Vidiš notu, odsviraš je, a Cadence ti kaže kako je prošlo.</span></p>
+  <div class="links"><span class="meta">TypeScript, Vite, Web MIDI, VexFlow</span></div>
+</div></header>
+<main>
+<section class="wrap" style="padding-top:64px"><div class="shot"><img src="../img/cadence-home.webp" width="1440" height="900" alt="Cadence home page in dark mode"></div></section>
+<section class="wrap"><h2><span lang="en">Motivation</span><span lang="hr">Motivacija</span></h2>
+  <div class="split"><div>
+    <p><span lang="en">I started playing the piano at twelve, without a piano. For the first year and a half I had Apronus, an online piano that is still around, a touchscreen laptop and Synthesia videos of the songs I liked. No instrument, no theory and no music school.</span><span lang="hr">Klavir sam počela svirati s dvanaest godina, i to bez klavira. Prvih godinu i pol imala sam Apronus, online klavir koji i danas postoji, laptop s ekranom na dodir i Synthesia videe pjesama koje su mi se sviđale. Bez instrumenta, bez teorije i bez glazbene škole.</span></p>
+    <p><span lang="en">Ten years later I have a piano of my own and plenty of pieces in my fingers, but still not the theory. Apps like flowkey, MuseScore and Simply Piano inspired me, though sooner or later I would reach a paywall. When I enrolled in computing, I told myself: one day I'll build this myself.</span><span lang="hr">Deset godina poslije imam vlastiti klavir i mnogo skladbi u prstima, ali teoriju još ne. Inspirirale su me aplikacije kao što su flowkey, MuseScore i Simply Piano, no prije ili kasnije došla bih do dijela koji se plaća. Kad sam upisala računarstvo, rekla sam si: jednog dana ću ovo sama isprogramirati.</span></p>
+  </div><div>
+    <p><span lang="en">That day came in 2026, when Santa brought a break from exams, double usage on Claude Code and the idea for Cadence. At first I only wanted to plug in my Yamaha synth and teach myself basic sight-reading: FACE, Every Good Boy Does Fine, and then the bass clef. Then I realised I could bring in real pieces as MusicXML, from famous ones to my own favourites.</span><span lang="hr">Taj je dan došao 2026., kad je Djed Božićnjak donio pauzu od ispita, dvostruko više Claude Codea i ideju za Cadence. Isprva sam samo htjela spojiti svoj Yamaha synth i naučiti osnove čitanja nota: FACE, Every Good Boy Does Fine, a zatim i bas ključ. Onda sam shvatila da mogu uvesti i prave skladbe u formatu MusicXML, od onih poznatih do svojih najdražih.</span></p>
+    <p><span lang="en">Next, I want it to work the other way round: I play and Cadence writes it down, note by note, until there is a piece I can save as MusicXML or PDF. I don't know yet whether I'll release it. For now I'm happy to have it for myself, and to use my engineering skills on something I love outside of work.</span><span lang="hr">Sljedeće želim da radi i obrnuto: ja sviram, a Cadence zapisuje, notu po notu, dok ne nastane skladba koju mogu spremiti kao MusicXML ili PDF. Još ne znam hoću li je objaviti. Zasad mi je drago da je imam za sebe i da svojim inženjerskim znanjem mogu olakšati učenje nečega što volim izvan struke.</span></p>
+  </div></div></section>
+<section class="wrap"><h2><span lang="en">What it does</span><span lang="hr">Što radi</span></h2>
+  <div class="split"><div>
+    <p><span lang="en">Lessons go from the first staff line up to reading a real piece. Practice drills cover treble, bass and both staves, with single notes, sequences and mixed rhythms. A wrong answer gets a hint before it gets the solution.</span><span lang="hr">Lekcije vode od prve crte crtovlja do čitanja prave skladbe. Vježbe pokrivaju violinski i bas ključ te oba crtovlja, uz pojedinačne note, nizove i miješane ritmove. Pogrešan odgovor prvo dobije savjet, a tek onda rješenje.</span></p>
+    <p><span lang="en">Any symbol in any score can be clicked for an explanation, and you can add your own MusicXML files.</span><span lang="hr">Svaki simbol u notama može se kliknuti za objašnjenje, a mogu se dodati i vlastite MusicXML datoteke.</span></p>
+  </div><div>
+    <p><span lang="en">When you practise a piece, Cadence waits for each note. Afterwards it shows how many you got right first time, how many were in time, whether you rush or drag, and where you hesitated.</span><span lang="hr">Dok vježbaš skladbu, Cadence čeka svaku notu. Na kraju pokazuje koliko ih je bilo točno iz prve, koliko na vrijeme, žuriš li ili kasniš i gdje je bilo oklijevanja.</span></p>
+    <p><span lang="en">Notes can come from a real synth over MIDI, the computer keyboard or the piano on screen. Everything runs offline, on your own computer.</span><span lang="hr">Note mogu doći s pravog syntha preko MIDI-ja, s tipkovnice računala ili s klavira na ekranu. Sve radi bez interneta, na tvom računalu.</span></p>
+  </div></div></section>
+<section class="wrap"><h2><span lang="en">Gallery</span><span lang="hr">Galerija</span></h2><div class="gallery">
+<figure><img src="../img/cadence-practice.webp" width="1440" height="900" loading="lazy" alt="Cadence practice page"><figcaption><span lang="en">Practice: name the note by playing it</span><span lang="hr">Vježba: prepoznaj notu tako da je odsviraš</span></figcaption></figure>
+<figure><img src="../img/cadence-anatomy.webp" width="1440" height="900" loading="lazy" alt="Cadence anatomy page"><figcaption><span lang="en">Anatomy: every symbol can be clicked</span><span lang="hr">Anatomija: svaki simbol može se kliknuti</span></figcaption></figure>
+<figure><img src="../img/cadence-lessons.webp" width="1440" height="900" loading="lazy" alt="Cadence lessons page"><figcaption><span lang="en">Lessons: one idea at a time</span><span lang="hr">Lekcije: jedna po jedna ideja</span></figcaption></figure>
+</div></section>
+</main>
+<footer class="end"><div class="wrap">
+  <p><span lang="en">Next project</span><span lang="hr">Sljedeći projekt</span></p>
+  <a class="next" href="../kad-se-male-ruke-sloze/index.html">Kad se male ruke slože</a>
+  <div class="contact"><a href="../index.html">← <span lang="en">Back to the main page</span><span lang="hr">Natrag na početnu</span></a></div>
+</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

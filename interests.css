@@ -1,0 +1,62 @@
+/* Areas of interest. --oc is the colour of one object, --ot what is printed on it */
+.areas{margin-top:96px;padding-block:72px;overflow:clip}
+.areas+section{padding-top:80px}
+.areas-head{display:flex;align-items:center;gap:16px;min-height:48px}
+.areas-body{margin-top:40px}
+.areas-body>ul{display:grid;gap:12px;font:500 28px/36px var(--serif)}
+.areas :is(p,li){margin:0}
+.o1{--oc:#6b1a2f;--ot:#fbeef1}.o2{--oc:#a8324a;--ot:#fbeef1}.o3{--oc:#e0b0bb;--ot:#4a1222}.o4{--oc:#3a0d19;--ot:#fbeef1}
+[data-theme=dark] .o1{--oc:#862640}[data-theme=dark] .o2{--oc:#b8384f}[data-theme=dark] .o4{--oc:#5a1629}
+.art{display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}.art .solid{fill:currentColor;stroke:none}
+/* paper objects lie on a wine table */
+.areas{background:#5a1427;color:var(--on);--paper:#fffafb}
+[data-theme=dark] .areas{background:var(--end);--paper:#f8f0f2}
+.areas-body>.a-stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:8px}
+
+/* KEEP: the stamps are saved for a future section */
+.a-stamps li{--t:7px;padding:16px;background:var(--paper);transition:transform 350ms var(--ease);
+  -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 2*var(--t)) calc(100% - 2*var(--t)) no-repeat,radial-gradient(circle,#000 66%,#0000 70%) 0 0/calc(2*var(--t)) calc(2*var(--t)) round;mask:linear-gradient(#000 0 0) center/calc(100% - 2*var(--t)) calc(100% - 2*var(--t)) no-repeat,radial-gradient(circle closest-side,#000 92%,#0000) 0 0/calc(2*var(--t)) calc(2*var(--t)) round}
+.a-stamps li:nth-child(odd){transform:rotate(-2deg)}.a-stamps li:nth-child(even){transform:rotate(1.5deg)}.a-stamps li:hover{transform:translateY(-8px)}
+.a-stamps li>div{position:relative;height:100%;padding:52px 14px 14px;background:var(--oc);color:var(--ot)}
+.a-stamps .art{width:78%;margin-inline:auto}
+.a-stamps i{position:absolute;right:14px;top:10px;font:500 32px/1 var(--serif)}
+.a-stamps span{display:flex;align-items:flex-end;margin-top:20px;min-height:48px;font:500 19px/24px var(--serif)}
+
+/* tickets: cream paper with one coloured panel, notches where the stub tears off */
+.areas-body>.a-tickets{grid-template-columns:1fr 1fr;gap:24px}
+.a-tickets li{position:relative}.a-tickets li:has(.torn){z-index:1}
+.a-tickets button{--stub:168px;--n:12px;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);width:100%;height:184px;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;transition:transform 350ms var(--ease)}
+/* two halves of cream paper, overlapping by 12px around the line where they tear */
+.a-tickets .half{display:grid;min-width:0;background:var(--paper);-webkit-mask:radial-gradient(circle var(--n) at var(--seam) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at var(--seam) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at var(--seam) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at var(--seam) 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.a-tickets .a{--seam:calc(100% - 6px);margin-right:-6px;padding-right:6px;border-radius:10px 0 0 10px}
+.a-tickets .b{--seam:6px;margin-left:-6px;padding-left:6px;border-radius:0 10px 10px 0;transform-origin:6px 100%;transition:transform 250ms var(--ease)}
+.a-tickets .torn .b{opacity:0}.a-tickets .torn .stub::before{display:none}
+@media(hover:hover){.a-tickets button:hover{transform:translateY(-4px)}.a-tickets button:not(.torn):hover .b{transform:rotate(1.5deg)}}
+#sound{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--red);color:#f8f0f2;cursor:pointer}
+#sound[hidden],#sound .no,#sound.off .yes{display:none}#sound.off .no{display:block}
+#sound svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.a-tickets :is(.main,.stub){position:relative;margin:10px;border-radius:5px;color:#6b1a2f}
+.a-tickets .main{display:flex;flex-direction:column;justify-content:space-between;padding:14px 18px;border:1.5px solid #6b1a2f40}
+.a-tickets i{font:500 24px/28px var(--serif);color:#a8324a}
+.a-tickets span{font:500 30px/36px var(--serif)}
+.a-tickets .stub{display:grid;place-items:center}
+/* the line you tear along */
+.a-tickets .stub::before{content:"";position:absolute;left:-11px;top:10px;bottom:10px;border-left:2px dashed #6b1a2f73}
+.a-tickets .art{width:112px}
+/* the stub is colour right to its edges */
+.a-tickets .b{background:var(--oc)}
+.a-tickets .stub{color:var(--ot);border-color:#0000}
+.a-tickets :not(.torn)>.b{background:linear-gradient(90deg,#0000 6px,var(--oc) 6px)} /* until it is torn, the colour starts exactly on the line */
+.a-tickets .stub::before{border-color:var(--paper);margin-left:1px}
+/* wine is too close to the background without the cream frame */
+.a-tickets .o1{--oc:#8a2239}[data-theme=dark] .a-tickets .o1{--oc:#96304a}
+[data-theme=dark] .a-tickets .o2{--oc:#c23a55}[data-theme=dark] .a-tickets .o4{--oc:#3a0d19}
+
+@media(max-width:820px){
+ .areas{margin-top:64px;padding-block:48px}
+ .areas-head{flex-wrap:wrap}.areas-body{margin-top:32px}
+ .areas-body>.a-stamps{grid-template-columns:1fr 1fr;gap:16px}
+ .a-stamps li{--t:5px;padding:11px}.a-stamps li>div{padding:40px 10px 10px}.a-stamps i{font-size:24px;right:10px;top:8px}.a-stamps span{font-size:16px;line-height:20px;min-height:40px;margin-top:12px}
+ .areas-body>.a-tickets{grid-template-columns:minmax(0,1fr);gap:12px}.a-tickets button{--stub:112px;--n:9px;height:124px}
+ .a-tickets :is(.main,.stub){margin:7px}.a-tickets .main{padding:8px 12px}.a-tickets i{font-size:18px;line-height:22px}.a-tickets span{font-size:21px;line-height:25px}.a-tickets .art{width:76px}.a-tickets .stub::before{left:-8px}
+}

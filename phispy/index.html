@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- only this site's own scripts may run; the sha256 is of the inline script below, so update it if that script changes -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zt4ykWTAswvJvAIgKpu8Jc+T5fUzGqEC4MVA7t4O4pw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PhiSpy, Dora Mitić</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Looks for the golden ratio in famous paintings, and checks it against chance.">
+<meta property="og:title" content="PhiSpy, Dora Mitić">
+<meta property="og:description" content="Looks for the golden ratio in famous paintings, and checks it against chance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236b1a2f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22.4' cy='9.6' r='3.5' fill='%23dba3b0'/%3E%3C/svg%3E">
+<script>
+{let l;try{l=localStorage.lang}catch{}
+l=new URLSearchParams(location.search).get('lang')||l||(/^hr/i.test(navigator.language)?'hr':'en');
+document.documentElement.lang=l==='hr'?'hr':'en';
+let t;try{t=localStorage.theme}catch{}
+t=new URLSearchParams(location.search).get('theme')||t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=STIX+Two+Text:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a href="../index.html">← Dora Mitić</a><div class="lang" role="group" aria-label="Theme and language / Tema i jezik"><button type="button" id="theme"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="moon" d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3z"/><g class="sun"><circle cx="10" cy="10" r="3.25"/><path d="M10 2v1.75M10 16.25V18M2 10h1.75M16.25 10H18M4.35 4.35l1.2 1.2M14.45 14.45l1.2 1.2M4.35 15.65l1.2-1.2M14.45 5.55l1.2-1.2"/></g></svg></button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="hr" aria-label="Hrvatski">HR</button></div></div>
+  <h1>PhiSpy</h1>
+  <p class="lead"><span lang="en">Do famous paintings really hide the golden ratio? PhiSpy looks for it with computer vision, then checks whether it shows up more often than by chance.</span><span lang="hr">Kriju li slavne slike doista zlatni rez? PhiSpy ga traži računalnim vidom, a zatim provjerava pojavljuje li se češće nego slučajno.</span></p>
+  <div class="links"><a class="mail" href="https://github.com/dora-mitic/PhiSpy"><span lang="en">View on GitHub</span><span lang="hr">Pogledaj na GitHubu</span></a><span class="meta">Python, OpenCV, NumPy, pandas, Matplotlib</span></div>
+</div></header>
+<main>
+<section class="wrap" style="padding-top:64px"><h2><span lang="en">Motivation</span><span lang="hr">Motivacija</span></h2>
+  <div class="split"><div>
+    <p><span lang="en">When I was little, before I had even started school, Donald in Mathmagic Land was one of the few DVDs at my baba's house. I watched it over and over, and it captivated me every single time. I had never had a maths lesson in my life.</span><span lang="hr">Kad sam bila mala i još nisam ni krenula u školu, kod babe je među ono malo DVD-a bio i Donald in Mathmagic Land. Gledala sam ga iznova i iznova i svaki me put jednako očarao, a matematiku tada još nisam ni imala.</span></p>
+    <p><span lang="en">The part I remember best is the golden ratio, and how it seems to hide in so many things we find beautiful. Seeing it like that paved the way for my mathematical intuition. I'm a visual learner, but I also think that being able to picture a problem before solving it is one of the most important skills there is.</span><span lang="hr">Najbolje pamtim dio o zlatnom rezu i o tome kako se naizgled krije u mnogim stvarima koje smatramo lijepima. Upravo je to utrlo put mojoj matematičkoj intuiciji. Istina, vizualni sam tip, ali mislim da je sposobnost da problem zamisliš prije nego što ga riješiš jedna od najvažnijih vještina uopće.</span></p>
+    <p><span lang="en">PhiSpy is my homage to that cartoon, and to an old question it left me with: can a number explain beauty? Beauty is in the eye of the beholder, so this time I let computer vision have a look.</span><span lang="hr">PhiSpy je moj hommage tom crtiću i starom pitanju s kojim me ostavio: može li broj objasniti ljepotu? Ljepota je u oku promatrača, pa sam ovaj put pustila da gleda računalni vid.</span></p>
+  </div><div class="film pair"><figure><img src="../img/raphael-pythagoras.webp" width="744" height="806" alt="Pythagoras writing in a book, from Raphael's fresco"><figcaption><span lang="en">Pythagoras, as Raphael saw him</span><span lang="hr">Pitagora, kako ga je vidio Rafael</span></figcaption></figure><figure><img src="../img/raphael-tablet.webp" width="488" height="571" alt="The tablet of musical ratios held up in front of Pythagoras"><figcaption><span lang="en">His tablet of musical ratios</span><span lang="hr">Njegova ploča s glazbenim omjerima</span></figcaption></figure></div></div>
+  <p class="meta" style="margin-top:24px"><span lang="en">Details from Raphael's The School of Athens, 1511. To see Pythagoras shake hands with Donald, visit <a href="https://movies.disney.com/donald-in-mathmagic-land">Disney's page about the cartoon</a></span><span lang="hr">Detalji Rafaelove Atenske škole, 1511. Kako se Pitagora rukuje s Donaldom, pogledaj na <a href="https://movies.disney.com/donald-in-mathmagic-land">Disneyjevoj stranici o crtiću</a></span></p>
+</section>
+<section class="wrap"><h2><span lang="en">How it works</span><span lang="hr">Kako radi</span></h2>
+  <ol class="steps">
+    <li><b><span lang="en">Find</span><span lang="hr">Pronađi</span></b><span lang="en">Corner detection picks up to 80 points that stand out in the picture.</span><span lang="hr">Detekcija kutova bira do 80 točaka koje se ističu na slici.</span></li>
+    <li><b><span lang="en">Measure</span><span lang="hr">Izmjeri</span></b><span lang="en">Every distance between two points is compared with every other. A ratio close to 1.618 counts as a match.</span><span lang="hr">Svaka udaljenost između dviju točaka uspoređuje se sa svakom drugom. Omjer blizu 1,618 broji se kao pogodak.</span></li>
+    <li><b><span lang="en">Scatter</span><span lang="hr">Razbacaj</span></b><span lang="en">The same count is repeated on randomly scattered points, hundreds of times.</span><span lang="hr">Isto se brojanje ponavlja na nasumično razbacanim točkama, stotinama puta.</span></li>
+    <li><b><span lang="en">Compare</span><span lang="hr">Usporedi</span></b><span lang="en">A z-score says how far the painting is from pure chance.</span><span lang="hr">Z-vrijednost govori koliko je slika daleko od pukog slučaja.</span></li>
+  </ol></section>
+<section class="wrap"><h2><span lang="en">What it found</span><span lang="hr">Što je otkrio</span></h2>
+  <div class="split"><div>
+    <div class="score">0 / 7</div>
+    <p style="margin-top:12px"><span lang="en">None of the seven paintings I tested has noticeably more golden ratios than random dots would. Most have fewer.</span><span lang="hr">Nijedna od sedam slika koje sam testirala nema primjetno više zlatnih rezova nego nasumične točke. Većina ih ima manje.</span></p>
+    <p><span lang="en">The Mona Lisa has over 118,000 matches, which sounds impressive until you learn that chance alone gives about 159,000. It is a small test and not a verdict on beauty, but it shows why a big number needs something to be compared with.</span><span lang="hr">Mona Lisa ima više od 118.000 pogodaka, što zvuči impresivno dok ne saznaš da ih puki slučaj daje oko 159.000. Ovo je mali test, a ne presuda o ljepoti, ali pokazuje zašto veliki broj treba imati s čime usporediti.</span></p>
+  </div><div>
+    <p class="meta"><span lang="en">Z-score by painting: 0 means exactly as expected by chance, below 0 means fewer matches</span><span lang="hr">Z-vrijednost po slici: 0 znači točno koliko se očekuje slučajno, ispod 0 znači manje pogodaka</span></p>
+    <div class="bars wide"><div><span><span lang="en">Mona Lisa</span><span lang="hr">Mona Lisa</span></span><i style="--v:100%"></i><b><span lang="en">−13.3</span><span lang="hr">−13,3</span></b></div><div><span><span lang="en">The Starry Night</span><span lang="hr">Zvjezdana noć</span></span><i style="--v:59%"></i><b><span lang="en">−7.8</span><span lang="hr">−7,8</span></b></div><div><span><span lang="en">Vitruvian Man</span><span lang="hr">Vitruvijev čovjek</span></span><i style="--v:38%"></i><b><span lang="en">−5.1</span><span lang="hr">−5,1</span></b></div><div><span><span lang="en">Woman with a Parasol</span><span lang="hr">Žena sa suncobranom</span></span><i style="--v:29%"></i><b><span lang="en">−3.8</span><span lang="hr">−3,8</span></b></div><div><span><span lang="en">Water Lilies bridge</span><span lang="hr">Most nad lopočima</span></span><i style="--v:17%"></i><b><span lang="en">−2.3</span><span lang="hr">−2,3</span></b></div><div><span><span lang="en">Girl, Pearl Earring</span><span lang="hr">Djevojka s naušnicom</span></span><i style="--v:11%"></i><b><span lang="en">−1.5</span><span lang="hr">−1,5</span></b></div><div><span><span lang="en">Creation of Adam</span><span lang="hr">Stvaranje Adama</span></span><i style="--v:0%"></i><b><span lang="en">0.0</span><span lang="hr">0,0</span></b></div></div>
+  </div></div></section>
+<section class="wrap"><h2><span lang="en">Gallery</span><span lang="hr">Galerija</span></h2><div class="gallery">
+<figure><img src="../img/phispy-pearl.webp" width="519" height="614" loading="lazy" alt="Girl with a Pearl Earring with the detected points marked in green"><figcaption><span lang="en">The points PhiSpy notices</span><span lang="hr">Točke koje PhiSpy primjećuje</span></figcaption></figure>
+<figure><img src="../img/phispy-spiral.webp" width="562" height="355" loading="lazy" alt="A golden rectangle divided into squares with a spiral"><figcaption><span lang="en">The golden spiral, drawn from scratch</span><span lang="hr">Zlatna spirala, nacrtana od nule</span></figcaption></figure>
+<figure><img src="../img/phispy-adam.webp" width="868" height="393" loading="lazy" alt="The Creation of Adam with lines between matching points"><figcaption><span lang="en">A few of the pairs that match</span><span lang="hr">Nekoliko parova koji se poklapaju</span></figcaption></figure>
+<figure><img src="../img/phispy-starry.webp" width="868" height="681" loading="lazy" alt="The Starry Night with lines between matching points"><figcaption><span lang="en">The Starry Night, with a sample of its matches</span><span lang="hr">Zvjezdana noć s uzorkom pogodaka</span></figcaption></figure>
+<figure><img src="../img/phispy-vitruvian.webp" width="526" height="614" loading="lazy" alt="Vitruvian Man with the detected points marked in green"><figcaption><span lang="en">Vitruvian Man, point by point</span><span lang="hr">Vitruvijev čovjek, točku po točku</span></figcaption></figure>
+<figure><img src="../img/phispy-bridge.webp" width="582" height="725" loading="lazy" alt="Monet's bridge over water lilies with a golden rectangle over it"><figcaption><span lang="en">A rectangle placed by eye, the way it's usually done</span><span lang="hr">Pravokutnik postavljen odoka, kako se to obično radi</span></figcaption></figure>
+</div></section>
+</main>
+<footer class="end"><div class="wrap">
+  <p><span lang="en">Next project</span><span lang="hr">Sljedeći projekt</span></p>
+  <a class="next" href="../cadence/index.html">Cadence</a>
+  <div class="contact"><a href="../index.html">← <span lang="en">Back to the main page</span><span lang="hr">Natrag na početnu</span></a></div>
+</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

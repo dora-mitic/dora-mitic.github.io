@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- only this site's own scripts may run; the sha256 is of the inline script below, so update it if that script changes -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zt4ykWTAswvJvAIgKpu8Jc+T5fUzGqEC4MVA7t4O4pw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dora Mitić</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dora Mitić: software engineer intern at Infinum and MSc Data Science student at FER, Zagreb.">
+<meta property="og:title" content="Dora Mitić">
+<meta property="og:description" content="Dora Mitić: software engineer intern at Infinum and MSc Data Science student at FER, Zagreb.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236b1a2f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22.4' cy='9.6' r='3.5' fill='%23dba3b0'/%3E%3C/svg%3E">
+<script>
+{let l;try{l=localStorage.lang}catch{}
+l=new URLSearchParams(location.search).get('lang')||l||(/^hr/i.test(navigator.language)?'hr':'en');
+document.documentElement.lang=l==='hr'?'hr':'en';
+let t;try{t=localStorage.theme}catch{}
+t=new URLSearchParams(location.search).get('theme')||t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Patrick+Hand&family=STIX+Two+Text:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="interests.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="lang" role="group" aria-label="Theme and language / Tema i jezik"><button type="button" id="theme"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="moon" d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3z"/><g class="sun"><circle cx="10" cy="10" r="3.25"/><path d="M10 2v1.75M10 16.25V18M2 10h1.75M16.25 10H18M4.35 4.35l1.2 1.2M14.45 14.45l1.2 1.2M4.35 15.65l1.2-1.2M14.45 5.55l1.2-1.2"/></g></svg></button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="hr" aria-label="Hrvatski">HR</button></div>
+  <div class="say">
+    <h1>Dora Mitić</h1>
+    <p class="degree">univ.&nbsp;bacc.&nbsp;ing.&nbsp;comp.</p>
+    <p class="lead"><span lang="en">Software engineer intern at Infinum's Forward Deployed Engineering Academy and MSc Data Science student at FER, Zagreb. I have a background in applied mathematics and build machine learning systems end to end.</span><span lang="hr">Na praksi sam u Infinumu, na Forward Deployed Engineering Academy, i na diplomskom studiju znanosti o podacima na FER-u u Zagrebu. Temelj mi je primijenjena matematika, a sustave strojnog učenja gradim od početka do kraja.</span></p>
+    <div class="links">
+      <a class="mail" href="mailto:dora.pmitic@gmail.com"><span lang="en">Email me</span><span lang="hr">Pošalji mi e-mail</span></a>
+      <a href="https://www.linkedin.com/in/dora-mitic">LinkedIn</a>
+      <a href="https://github.com/dora-mitic">GitHub</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="plot"><canvas id="plot" role="img"></canvas><div id="game" hidden><p id="gsay" role="status"></p><button type="button" id="gplay"></button></div></div>
+    <div class="fn"><button type="button" class="step" id="prev"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" class="step" id="next"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button><b id="fname" aria-live="polite"></b><button type="button" id="pause" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="ii" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/><path class="go" d="M5 2.5v11l8.5-5.5z"/></svg></button><div class="gbar"><button type="button" class="step" id="gmute"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="yes" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="no" d="M13.5 8l4 4M17.5 8l-4 4"/></svg></button><span id="gscore"></span></div><button type="button" id="gduck"></button></div>
+    <div class="face"><img src="img/dora.webp" width="712" height="844" alt="Dora Mitić"></div>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap">
+  <h2><span lang="en">Projects</span><span lang="hr">Projekti</span></h2>
+  <div class="list">
+  <a class="item" href="cadence/index.html">
+    <div><h3>Cadence</h3><p><span lang="en">Learn to read sheet music by playing it</span><span lang="hr">Čitanje nota kroz sviranje</span></p><p class="meta"><span lang="en">Music-reading app, since Nov 2026</span><span lang="hr">Aplikacija za čitanje nota, od studenog 2026.</span></p></div>
+    <div class="show"><img src="img/cadence-home.webp" alt=""><img src="img/cadence-practice.webp" alt=""><img src="img/cadence-anatomy.webp" alt=""><img src="img/cadence-lessons.webp" alt=""></div>
+  </a>
+  <a class="item" href="kad-se-male-ruke-sloze/index.html">
+    <div><h3>Kad se male ruke slože</h3><p><span lang="en">A webcam app that turns sign language letters into live subtitles</span><span lang="hr">Aplikacija koja slova znakovnog jezika pred kamerom pretvara u titlove uživo</span></p><p class="meta"><span lang="en">Sign language trainer, since Sep 2026</span><span lang="hr">Vježbanje znakovnog jezika, od rujna 2026.</span></p></div>
+    <div class="show"><img src="img/ruke-fer.webp" alt="" style="object-position:50% 84%"><img src="img/ruke-visitor.webp" alt=""><img src="img/ruke-setup.webp" alt=""><img src="img/ruke-screen.webp" alt=""><img src="img/ruke-stand.webp" alt=""><img src="img/ruke-team.webp" alt=""><img src="img/ruke-award.webp" alt=""></div>
+  </a>
+  <a class="item" href="braids-on-geek/index.html">
+    <div><h3>Braids on Geek</h3><p><span lang="en">Braids, written as algebra</span><span lang="hr">Pletenice zapisane kao algebra</span></p><p class="meta"><span lang="en">Algebra and topology, 2026</span><span lang="hr">Algebra i topologija, 2026.</span></p></div>
+    <div class="show"><div class="matrix"><math display="block"><msub><mi>σ</mi><mi>i</mi></msub><mo>↦</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd></mtd><mtd></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>1</mn><mo>−</mo><mi>t</mi></mtd><mtd><mi>t</mi></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd></mtd><mtd></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>)</mo></mrow></math></div><div class="matrix"><math display="block"><msubsup><mi>σ</mi><mi>i</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>↦</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd></mtd><mtd></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>1</mn><mo>/</mo><mi>t</mi></mtd><mtd><mn>1</mn><mo>−</mo><mn>1</mn><mo>/</mo><mi>t</mi></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd></mtd><mtd></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>)</mo></mrow></math></div><div class="matrix"><math display="block"><mrow><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow></math><math display="block"><mo>↦</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn><mo>−</mo><mi>t</mi></mtd><mtd><mi>t</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>)</mo></mtd><mtd><msup><mi>t</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd><mn>1</mn><mo>−</mo><mi>t</mi></mtd><mtd><mi>t</mi></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div></div>
+  </a>
+  <a class="item" href="phispy/index.html">
+    <div><h3>PhiSpy</h3><p><span lang="en">Looking for the golden ratio in famous paintings</span><span lang="hr">Potraga za zlatnim rezom na slavnim slikama</span></p><p class="meta"><span lang="en">Computer vision and statistics, 2026</span><span lang="hr">Računalni vid i statistika, 2026.</span></p></div>
+    <div class="show"><img src="img/phispy-pearl.webp" alt=""><img src="img/phispy-starry.webp" alt=""><img src="img/phispy-adam.webp" alt=""><img src="img/phispy-vitruvian.webp" alt=""><img src="img/phispy-bridge.webp" alt=""></div>
+  </a>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="wrap"><div class="areas-head"><h2><span lang="en">Areas of interest</span><span lang="hr">Područja interesa</span></h2><button type="button" id="sound" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="yes" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4"/><path class="no" d="M13.5 8l4 4M17.5 8l-4 4"/></svg></button></div>
+  <div class="areas-body"><ul><li><span lang="en">Machine learning</span><span lang="hr">Strojno učenje</span></li><li><span lang="en">Data science</span><span lang="hr">Znanost o podacima</span></li><li><span lang="en">Applied mathematics</span><span lang="hr">Primijenjena matematika</span></li><li><span lang="en">Cybersecurity</span><span lang="hr">Kibernetička sigurnost</span></li></ul></div></div>
+</section>
+
+<section class="wrap">
+  <h2><span lang="en">Experience and education</span><span lang="hr">Iskustvo i obrazovanje</span></h2>
+  <h3><span lang="en">Experience</span><span lang="hr">Iskustvo</span></h3>
+  <ol class="time months" id="work">
+    <li><div><strong><span lang="en">Software Engineer Intern, Infinum</span><span lang="hr">Praksa u softverskom inženjerstvu, Infinum</span></strong><span class="meta"><span lang="en">Oct 2026 to Jan 2027</span><span lang="hr">Listopad 2026. – siječanj 2027.</span></span><p class="meta"><span lang="en">Forward Deployed Engineering Academy</span><span lang="hr">Forward Deployed Engineering Academy</span></p></div><div class="lane"><i style="--a:0;--b:4"></i></div></li>
+    <li class="axis" aria-hidden="true"><div><span><span lang="en">Oct 2026</span><span lang="hr">Lis 2026.</span></span><span><span lang="en">Nov</span><span lang="hr">Stu</span></span><span><span lang="en">Dec</span><span lang="hr">Pro</span></span><span><span lang="en">Jan 2027</span><span lang="hr">Sij 2027.</span></span></div></li>
+  </ol>
+  <h3><span lang="en">Education</span><span lang="hr">Obrazovanje</span></h3>
+  <ol class="time short" id="time">
+    <li><div><strong><span lang="en">MSc Data Science</span><span lang="hr">Diplomski studij znanosti o podacima</span></strong><span class="meta"><span lang="en">FER, University of Zagreb, 2026 to 2028</span><span lang="hr">FER, Sveučilište u Zagrebu, 2026. – 2028.</span></span></div><div class="lane"><i style="--a:2026.75;--b:2028.5"></i></div></li>
+    <li><div><strong><span lang="en">BSc Computing</span><span lang="hr">Prijediplomski studij računarstva</span></strong><span class="meta"><span lang="en">FER, University of Zagreb, 2023 to 2026, univ.&nbsp;bacc.&nbsp;ing.&nbsp;comp.</span><span lang="hr">FER, Sveučilište u Zagrebu, 2023. – 2026., univ.&nbsp;bacc.&nbsp;ing.&nbsp;comp.</span></span></div><div class="lane"><i style="--a:2023.75;--b:2026.75"></i></div></li>
+    <li class="early"><div><strong><span lang="en">Science and Mathematics</span><span lang="hr">Prirodoslovno-matematički smjer</span></strong><span class="meta"><span lang="en">Gimnazija Pula, 2019 to 2023</span><span lang="hr">Gimnazija Pula, 2019. – 2023.</span></span></div><div class="lane"><i style="--a:2019.67;--b:2023.4"></i></div></li>
+    <li class="more"><button type="button" id="more" aria-expanded="false" aria-controls="time"><span class="open"><span lang="en">View more</span><span lang="hr">Prikaži više</span></span><span class="shut"><span lang="en">View less</span><span lang="hr">Prikaži manje</span></span></button></li>
+    <li class="axis" aria-hidden="true"><div><span class="early">2019</span><span class="early">2020</span><span class="early">2021</span><span class="early">2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span></div></li>
+  </ol>
+</section>
+</main>
+
+<footer class="end"><div class="wrap">
+  <h2><span lang="en">Skills</span><span lang="hr">Vještine</span></h2>
+  <dl class="skills">
+    <div><dt><span lang="en">Machine learning and data</span><span lang="hr">Strojno učenje i podaci</span></dt><dd>Python, pandas, scikit-learn, PyTorch, SQL, OpenCV</dd></div>
+    <div><dt><span lang="en">Development</span><span lang="hr">Razvoj softvera</span></dt><dd>TypeScript, FastAPI, Java, C++, Git, CI/CD</dd></div>
+    <div><dt><span lang="en">Languages</span><span lang="hr">Jezici</span></dt><dd><span lang="en">Croatian (native), English (fluent), Italian, German and French (basic)</span><span lang="hr">Hrvatski (materinski), engleski (tečno), talijanski, njemački i francuski (osnovno)</span></dd></div>
+    <div><dt><span lang="en">Award</span><span lang="hr">Nagrada</span></dt><dd><span lang="en">1st place for Excellence in Presenting Studies, Smotra Sveučilišta u Zagrebu 2026, as part of FER's team</span><span lang="hr">1. mjesto za izvrsnost u predstavljanju studija, Smotra Sveučilišta u Zagrebu 2026., u timu FER-a</span></dd></div>
+    <div><dt><span lang="en">Certificate</span><span lang="hr">Certifikat</span></dt><dd>AI Fluency: Framework &amp; Foundations</dd></div>
+  </dl>
+  <div class="contact row">
+    <h2><span lang="en">Contact</span><span lang="hr">Kontakt</span></h2>
+    <a class="big" href="mailto:dora.pmitic@gmail.com">dora.pmitic@gmail.com</a>
+    <div class="links"><a href="https://www.linkedin.com/in/dora-mitic">LinkedIn</a><a href="https://github.com/dora-mitic">GitHub</a><span><span lang="en">Zagreb, Croatia</span><span lang="hr">Zagreb, Hrvatska</span></span></div>
+  </div>
+</div></footer>
+
+
+<script src="site.js"></script>
+<script src="game.js"></script>
+<script src="functions.js"></script>
+<script src="interests.js"></script>
+</body>
+</html>
