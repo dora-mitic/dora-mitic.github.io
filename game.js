@@ -2,7 +2,7 @@
 // (name + draw(g, t)), but functions.js never picks it at random: it can only be reached with the arrows.
 // Everything is in game units: the header is 256 high, y grows downwards, the ground is at y = 234.
 const RUN=(()=>{
-const H=272,GROUND=250,GRAVITY=2550,JUMP=830,START=325,TOP=660,FRENZY=6;
+const H=272,GROUND=250,GRAVITY=2550,JUMP=830,START=325,TOP=760,FRENZY=6;
 const RAINBOW=['#e23b4e','#f08a24','#f5c93a','#3fae6b','#3f7fd6','#8a4fc4'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),$=id=>document.getElementById(id),hr=()=>document.documentElement.lang==='hr',tr=(en,h)=>hr()?h:en;
 const rnd=(a,b)=>a+Math.random()*(b-a),mix=(a,b,k)=>a+(b-a)*k,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -97,7 +97,7 @@ const body=()=>duck&&y>=0?[[x-18,-26,36,26],[x+8,-54,34,34]]:[[x-7,y-56,16,54],[
 const move=dt=>{time+=dt;
   if(state==='dead'){dead+=dt;grey=clamp(dead/.5,0,1);if(y<0){vy+=GRAVITY*dt;y=Math.min(0,y+vy*dt)}for(const b of bits){b.t+=dt;b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}return}
   if(state!=='run')return;
-  speed=Math.min(TOP,speed+5.5*dt);frenzy=Math.max(0,frenzy-dt);safe=Math.max(0,safe-dt);sipping=Math.max(0,sipping-dt);rush=mix(rush,frenzy>0?1:0,1-Math.exp(-dt*6));
+  speed=Math.min(w<620?TOP-100:TOP,speed+11*dt);frenzy=Math.max(0,frenzy-dt);safe=Math.max(0,safe-dt);sipping=Math.max(0,sipping-dt);rush=mix(rush,frenzy>0?1:0,1-Math.exp(-dt*6));
   const v=speed*(w<620?.86:1)*(1+.6*rush),dx=v*dt;dist+=dx;score+=dx/34;step+=dt*(9.5+speed/110)*(1+.4*rush);early=Math.max(0,early-dt);
   if(Math.floor(score/100)>hundred){hundred=Math.floor(score/100);play('tick')}
   if(y<0){vy+=GRAVITY*(duck?2.2:1)*dt;if(!held&&vy<-330)vy=-330;y+=vy*dt;if(y>=0){y=0;vy=0;if(early>0)jump()}}
