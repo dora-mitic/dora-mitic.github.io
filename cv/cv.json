@@ -121,15 +121,15 @@
         "to": "2026"
       },
       "summary": {
-        "en": "Uses computer vision to test whether famous paintings contain more golden ratios than chance would give. None of the seven I tested has noticeably more.",
-        "hr": "Računalnim vidom provjerava ima li na slavnim slikama više zlatnih rezova nego što bi ih bilo slučajno. Nijedna od sedam testiranih nema ih primjetno više."
+        "en": "Uses computer vision to test whether people prefer buildings with more golden rectangles. 33 buildings from a poll of 2,214 people showed no connection.",
+        "hr": "Računalnim vidom provjerava sviđaju li se ljudima više zgrade s više zlatnih pravokutnika. Na 33 zgrade iz ankete na 2.214 ljudi veza nije pronađena."
       },
       "skills": [
         "Python",
         "OpenCV",
-        "NumPy",
-        "pandas",
-        "Matplotlib"
+        "MediaPipe",
+        "SciPy",
+        "pandas"
       ]
     }
   ],
