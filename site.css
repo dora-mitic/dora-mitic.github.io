@@ -114,6 +114,7 @@ section>h3{margin-top:40px;font-size:24px;line-height:32px}
 .contact{margin-top:80px;padding-top:32px;border-top:1px solid #ffffff33}
 .big{display:inline-block;margin-top:12px;font:400 clamp(24px,4vw,44px)/1.25 var(--serif)}
 .contact .links{margin-top:12px;color:#f6e6e7}
+.updated{margin-top:32px;font-size:14px;line-height:20px;color:#f6e6e7}
 
 
 /* the heading on the left, the address at the end of the same line; on a phone they stack */
