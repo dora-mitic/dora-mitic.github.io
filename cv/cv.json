@@ -1,0 +1,269 @@
+{
+  "about": {
+    "place": {
+      "en": "Zagreb, Croatia",
+      "hr": "Zagreb, Hrvatska"
+    },
+    "summary": {
+      "en": "MSc Data Science student at FER and software engineer intern at Infinum. I have a background in applied mathematics and build machine learning systems end to end.",
+      "hr": "Studentica sam diplomskog studija znanosti o podacima na FER-u i na praksi u Infinumu. Temelj mi je primijenjena matematika, a sustave strojnog učenja gradim od početka do kraja."
+    }
+  },
+  "experience": [
+    {
+      "title": {
+        "en": "Software Engineer Intern, Infinum",
+        "hr": "Praksa u softverskom inženjerstvu, Infinum"
+      },
+      "duration": {
+        "from": "2026-10",
+        "to": "2027-01"
+      },
+      "summary": {
+        "en": "Forward Deployed Engineering Academy. Independently built an AI meeting notetaker for a simulated client, from requirements to final demo and handover.",
+        "hr": "Forward Deployed Engineering Academy. Samostalno sam izradila AI alat za bilješke sa sastanaka za simuliranog klijenta, od prikupljanja zahtjeva do završne prezentacije i primopredaje."
+      },
+      "points": [
+        {
+          "en": "Turns transcripts into summaries and key points where every claim links to its source, plus an editable task table that can be sent to Productive.",
+          "hr": "Transkripte pretvara u sažetke i ključne točke u kojima svaka tvrdnja vodi na svoj izvor te u tablicu zadataka koja se može urediti i poslati u Productive."
+        },
+        {
+          "en": "Built semantic search, on-server transcription, role-based access and an MCP connector for Claude Code.",
+          "hr": "Izradila sam semantičko pretraživanje, transkripciju na serveru, pristup prema ulogama i MCP konektor za Claude Code."
+        },
+        {
+          "en": "Built an automated evaluation for task extraction, scoring 99% on a small synthetic test set.",
+          "hr": "Izradila sam automatsku evaluaciju izdvajanja zadataka, s rezultatom 99 % na malom sintetičkom skupu."
+        },
+        {
+          "en": "Ran weekly client sessions and wrote the estimates, cost analysis, handover and bilingual user manual.",
+          "hr": "Vodila sam tjedne sastanke s klijentom i napisala procjene, analizu troškova, dokumentaciju za primopredaju i dvojezične korisničke upute."
+        }
+      ],
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Next.js",
+        "TypeScript",
+        "Claude API",
+        "MCP",
+        "Whisper",
+        "AWS"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "page": "kad-se-male-ruke-sloze",
+      "title": {
+        "en": "Kad se male ruke slože (ASL trainer)",
+        "hr": "Kad se male ruke slože"
+      },
+      "duration": {
+        "from": "2026-09"
+      },
+      "summary": {
+        "en": "A webcam app that turns American Sign Language (ASL) letters into live subtitles, offline and without a GPU. 86.9% letter accuracy on people the model had never seen, after comparing a neural network, logistic regression and random forest on 60,000+ samples. People of all ages tried it at FER's stand at Smotra Sveučilišta u Zagrebu 2026.",
+        "hr": "Aplikacija koja slova američkog znakovnog jezika (ASL) pred kamerom pretvara u titlove uživo, bez interneta i grafičke kartice. Točnost slova je 86,9 % na osobama koje model nikad nije vidio, nakon usporedbe neuronske mreže, logističke regresije i slučajne šume na više od 60.000 uzoraka. Na štandu FER-a na Smotri Sveučilišta u Zagrebu 2026. isprobali su je ljudi svih dobi."
+      },
+      "skills": [
+        "Python",
+        "MediaPipe",
+        "scikit-learn",
+        "OpenCV",
+        "FastAPI"
+      ]
+    },
+    {
+      "page": "cadence",
+      "title": "Cadence",
+      "duration": {
+        "from": "2026-11"
+      },
+      "summary": {
+        "en": "An app for learning to read sheet music and play it on a synth. It waits for each note, then shows accuracy, timing and hesitations.",
+        "hr": "Aplikacija za učenje čitanja nota i sviranje na synthu. Čeka svaku notu, a zatim pokazuje točnost, ritam i oklijevanja."
+      },
+      "skills": [
+        "TypeScript",
+        "Vite",
+        "Web MIDI",
+        "VexFlow"
+      ]
+    },
+    {
+      "page": "braids-on-geek",
+      "title": "Braids on Geek",
+      "duration": {
+        "from": "2026",
+        "to": "2026"
+      },
+      "summary": {
+        "en": "Braids as pictures, words and matrices: draws them and computes their permutations and Burau matrices.",
+        "hr": "Pletenice kao slike, riječi i matrice: crta ih i računa njihove permutacije i Burauove matrice."
+      },
+      "skills": [
+        "Python",
+        "NumPy",
+        "SymPy",
+        "Matplotlib",
+        "Jupyter"
+      ]
+    },
+    {
+      "page": "phispy",
+      "title": "PhiSpy",
+      "duration": {
+        "from": "2026",
+        "to": "2026"
+      },
+      "summary": {
+        "en": "Uses computer vision to test whether famous paintings contain more golden ratios than chance would give. None of the seven I tested has noticeably more.",
+        "hr": "Računalnim vidom provjerava ima li na slavnim slikama više zlatnih rezova nego što bi ih bilo slučajno. Nijedna od sedam testiranih nema ih primjetno više."
+      },
+      "skills": [
+        "Python",
+        "OpenCV",
+        "NumPy",
+        "pandas",
+        "Matplotlib"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": {
+        "en": "MSc Data Science",
+        "hr": "Diplomski studij znanosti o podacima"
+      },
+      "place": {
+        "en": "FER, University of Zagreb",
+        "hr": "FER, Sveučilište u Zagrebu"
+      },
+      "duration": {
+        "from": "2026",
+        "to": "2028"
+      }
+    },
+    {
+      "title": {
+        "en": "BSc Computing",
+        "hr": "Prijediplomski studij računarstva"
+      },
+      "place": {
+        "en": "FER, University of Zagreb",
+        "hr": "FER, Sveučilište u Zagrebu"
+      },
+      "duration": {
+        "from": "2023",
+        "to": "2026"
+      }
+    },
+    {
+      "title": {
+        "en": "Science and Mathematics",
+        "hr": "Prirodoslovno-matematički smjer"
+      },
+      "place": "Gimnazija Pula",
+      "duration": {
+        "from": "2019",
+        "to": "2023"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "title": {
+        "en": "Machine learning and data",
+        "hr": "Strojno učenje i podaci"
+      },
+      "skills": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "PyTorch",
+        "SQL",
+        "OpenCV"
+      ]
+    },
+    {
+      "title": {
+        "en": "Development",
+        "hr": "Razvoj softvera"
+      },
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "FastAPI",
+        "Java",
+        "C",
+        "C++",
+        "Git",
+        "CI/CD"
+      ]
+    },
+    {
+      "title": {
+        "en": "Professional",
+        "hr": "Profesionalne vještine"
+      },
+      "skills": [
+        {
+          "en": "Full-stack development",
+          "hr": "Full-stack razvoj"
+        },
+        "forward deployed engineering",
+        {
+          "en": "communication skills",
+          "hr": "komunikacijske vještine"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "title": {
+        "en": "Croatian",
+        "hr": "Hrvatski"
+      },
+      "level": {
+        "en": "native",
+        "hr": "materinski"
+      }
+    },
+    {
+      "title": {
+        "en": "English",
+        "hr": "Engleski"
+      },
+      "level": {
+        "en": "fluent",
+        "hr": "tečno"
+      }
+    },
+    {
+      "title": {
+        "en": "Italian, German, French",
+        "hr": "Talijanski, njemački, francuski"
+      },
+      "level": {
+        "en": "basic",
+        "hr": "osnovno"
+      }
+    }
+  ],
+  "awards": [
+    {
+      "en": "1st place for Excellence in Presenting Studies, Smotra Sveučilišta u Zagrebu 2026, as part of FER's team",
+      "hr": "1. mjesto za izvrsnost u predstavljanju studija, Smotra Sveučilišta u Zagrebu 2026., u timu FER-a"
+    },
+    "AI Fluency: Framework & Foundations"
+  ],
+  "interests": {
+    "en": "Piano, chess, Morse code and friendship bracelets",
+    "hr": "Klavir, šah, Morseov kod i narukvice prijateljstva"
+  }
+}
