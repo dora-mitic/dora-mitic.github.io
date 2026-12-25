@@ -29,7 +29,8 @@ document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Patrick+Hand&family=STIX+Two+Text:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css?v=9f2ad9af">
-<link rel="stylesheet" href="interests.css?v=79b0a80b">
+<link rel="stylesheet" href="interests.css?v=0fabdbe1">
+<link rel="stylesheet" href="about.css?v=d6471170">
 </head>
 <body>
 <header class="hero"><div class="wrap">
@@ -53,10 +54,22 @@ document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
 </div></header>
 
 <main>
+<div class="about"><div class="wrap"><h2 class="unseen"><span lang="en">About me</span><span lang="hr">O meni</span></h2>
+<blockquote><p lang="en">What I <span data-g="c" style="--k:0.67">cannot</span> <span data-g="b" style="--k:1.00">create,</span> I do not <span data-g="a" style="--k:1.00">understand.</span></p>
+<p lang="hr">Ono što <span data-g="c" style="--k:0.56">ne</span> mogu <span data-g="b" style="--k:1.00">stvoriti,</span> ne <span data-g="a" style="--k:1.00">razumijem.</span></p></blockquote>
+<p class="who"><span lang="en">Richard Feynman, left on his blackboard in 1988</span><span lang="hr">Richard Feynman, ostalo na njegovoj ploči 1988.</span></p>
+<ul>
+<li data-g="a"><h3><span lang="en">Then</span><span lang="hr">Nekad</span></h3><p><span lang="en">In kindergarten I learned the alphabet and maths before the other children.</span><span lang="hr">U vrtiću sam slova i računanje naučila prije ostale djece.</span></p></li>
+<li data-g="b"><h3><span lang="en">Now</span><span lang="hr">Sada</span></h3><p><span lang="en">Since September 2026: four projects, a master's degree and an internship.</span><span lang="hr">Od rujna 2026.: četiri projekta, diplomski studij i praksa.</span></p></li>
+<li data-g="c"><h3><span lang="en">Next</span><span lang="hr">Sljedeće</span></h3><p><span lang="en">A cybersecurity project, and whatever I get curious about after that.</span><span lang="hr">Projekt iz kibernetičke sigurnosti, a zatim ono što me sljedeće zainteresira.</span></p></li>
+</ul>
+</div>
+</div>
+
 <section class="wrap">
   <h2><span lang="en">Projects</span><span lang="hr">Projekti</span></h2>
   <div class="list">
-  <a class="item" href="kad-se-male-ruke-sloze/index.html">
+  <a class="item" href="kad-se-male-ruke-sloze/index.html" data-areas="1 2">
     <div><h3>Kad se male ruke slože</h3><p><span lang="en">A webcam app that turns American Sign Language (ASL) letters into live subtitles, offline and without a GPU. It reads 86.9% of letters correctly on people the model had never seen. Visitors of all ages tried it at FER's stand at Smotra Sveučilišta u Zagrebu 2026.</span><span lang="hr">Aplikacija koja slova američkog znakovnog jezika (ASL) pred kamerom pretvara u titlove uživo, bez interneta i grafičke kartice. Točno čita 86,9&nbsp;% slova kod osoba koje model nikad nije vidio. Na štandu FER-a na Smotri Sveučilišta u Zagrebu 2026. isprobali su je posjetitelji svih dobi.</span></p><p class="meta"><em><span lang="en">Sign language trainer</span><span lang="hr">Vježbanje znakovnog jezika</span></em> <span><span lang="en">Since Sep 2026</span><span lang="hr">Od rujna 2026.</span></span></p></div>
     <div class="show"><img src="img/ruke-fer.webp" alt="" style="object-position:50% 84%"><img src="img/ruke-visitor.webp" alt=""><img src="img/ruke-setup.webp" alt=""><img src="img/ruke-screen.webp" alt=""><img src="img/ruke-stand.webp" alt=""><img src="img/ruke-team.webp" alt=""><img src="img/ruke-award.webp" alt=""></div>
   </a>
@@ -64,11 +77,11 @@ document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
     <div><h3>Cadence</h3><p><span lang="en">Learn to read sheet music by playing it, on a synth, the computer keyboard or the piano on screen. Lessons go from the first staff line to real pieces. Cadence waits for each note, then shows your accuracy, your timing and where you hesitated.</span><span lang="hr">Nauči čitati note kroz sviranje, na synthu, tipkovnici računala ili klaviru na ekranu. Lekcije vode od prve crte crtovlja do pravih skladbi. Cadence čeka svaku notu, a zatim pokazuje točnost, ritam i mjesta oklijevanja.</span></p><p class="meta"><em><span lang="en">Music-reading app</span><span lang="hr">Aplikacija za čitanje nota</span></em> <span><span lang="en">Since Nov 2026</span><span lang="hr">Od studenog 2026.</span></span></p></div>
     <div class="show"><img src="img/cadence-home.webp" alt=""><img src="img/cadence-falling.webp" alt=""><img src="img/cadence-analysis.webp" alt=""><img src="img/cadence-anatomy.webp" alt=""></div>
   </a>
-  <a class="item" href="braids-on-geek/index.html">
+  <a class="item" href="braids-on-geek/index.html" data-areas="3">
     <div><h3>Braids on Geek</h3><p><span lang="en">A braid is a picture, a word and a matrix at the same time, and this Python project moves between all three. Build a braid one crossing at a time, draw it, follow where each strand ends up and compute its Burau matrix. It grew out of a childhood full of friendship bracelets.</span><span lang="hr">Pletenica je istodobno slika, riječ i matrica, a ovaj projekt u Pythonu povezuje sve troje. Pletenicu možeš složiti križanje po križanje, nacrtati je, pratiti gdje završava koji pramen i izračunati njezinu Burauovu matricu. Sve je poteklo iz djetinjstva punog narukvica prijateljstva.</span></p><p class="meta"><em><span lang="en">Algebra and topology</span><span lang="hr">Algebra i topologija</span></em> <span><span lang="en">2026</span><span lang="hr">2026.</span></span></p></div>
     <div class="show"><div class="matrix"><math display="block"><msub><mi>σ</mi><mi>i</mi></msub><mo>↦</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd></mtd><mtd></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>1</mn><mo>−</mo><mi>t</mi></mtd><mtd><mi>t</mi></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd></mtd><mtd></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>)</mo></mrow></math></div><div class="matrix"><math display="block"><msubsup><mi>σ</mi><mi>i</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>↦</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd></mtd><mtd></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mn>1</mn><mo>/</mo><mi>t</mi></mtd><mtd><mn>1</mn><mo>−</mo><mn>1</mn><mo>/</mo><mi>t</mi></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd></mtd><mtd></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>)</mo></mrow></math></div><div class="matrix"><math display="block"><mrow><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow></math><math display="block"><mo>↦</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn><mo>−</mo><mi>t</mi></mtd><mtd><mi>t</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>)</mo></mtd><mtd><msup><mi>t</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd><mn>1</mn><mo>−</mo><mi>t</mi></mtd><mtd><mi>t</mi></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div></div>
   </a>
-  <a class="item" href="phispy/index.html">
+  <a class="item" href="phispy/index.html" data-areas="1 2 3">
     <div><h3>PhiSpy</h3><p><span lang="en">Does the golden ratio make things beautiful? PhiSpy finds golden rectangles on photos with computer vision, and tests whether people like buildings with more of them better. It turns out they don't: 33 well-liked buildings showed no connection.</span><span lang="hr">Čini li zlatni rez stvari lijepima? PhiSpy računalnim vidom pronalazi zlatne pravokutnike na fotografijama i provjerava sviđaju li se ljudima više zgrade koje ih imaju više. Pokazalo se da ne: na 33 omiljene zgrade nije bilo nikakve veze.</span></p><p class="meta"><em><span lang="en">Computer vision and statistics</span><span lang="hr">Računalni vid i statistika</span></em> <span><span lang="en">2026</span><span lang="hr">2026.</span></span></p></div>
     <div class="show"><img src="img/phispy-pearl.webp" alt=""><img src="img/phispy-parthenon.webp" alt=""><img src="img/phispy-rucellai.webp" alt=""><img src="img/phispy-mona.webp" alt=""><img src="img/phispy-novella.webp" alt=""><img src="img/phispy-starry.webp" alt=""><img src="img/phispy-vitruvian.webp" alt=""></div>
   </a>
@@ -84,18 +97,41 @@ document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
   <h2><span lang="en">Experience and education</span><span lang="hr">Iskustvo i obrazovanje</span></h2>
   <h3><span lang="en">Experience</span><span lang="hr">Iskustvo</span></h3>
   <ol class="time months" id="work">
-    <li><div><strong><span lang="en">Software Engineer Intern, Infinum</span><span lang="hr">Praksa u softverskom inženjerstvu, Infinum</span></strong><span class="meta"><span lang="en">Oct 2026 to Jan 2027</span><span lang="hr">Listopad 2026. – siječanj 2027.</span></span><p class="meta"><span lang="en">Forward Deployed Engineering Academy</span><span lang="hr">Forward Deployed Engineering Academy</span></p><p class="meta"><span lang="en">I independently built an AI meeting notetaker for a simulated client, from requirements to final demo and handover. It turns transcripts into summaries and key points, where every claim links to its source.</span><span lang="hr">Samostalno sam izradila AI alat za bilješke sa sastanaka za simuliranog klijenta, od prikupljanja zahtjeva do završne prezentacije i primopredaje. Transkripte pretvara u sažetke i ključne točke u kojima svaka tvrdnja vodi na svoj izvor.</span></p></div><div class="lane"><i style="--a:0;--b:4"></i></div></li>
+    <li id="infinum" data-areas="1"><div><strong><span lang="en">Software Engineer Intern, Infinum</span><span lang="hr">Praksa u softverskom inženjerstvu, Infinum</span></strong><span class="meta"><span lang="en">Oct 2026 to Jan 2027</span><span lang="hr">Listopad 2026. – siječanj 2027.</span></span><p class="meta"><span lang="en">Forward Deployed Engineering Academy</span><span lang="hr">Forward Deployed Engineering Academy</span></p><p class="meta"><span lang="en">I independently built an AI meeting notetaker for a simulated client, from requirements to final demo and handover. It turns transcripts into summaries and key points, where every claim links to its source.</span><span lang="hr">Samostalno sam izradila AI alat za bilješke sa sastanaka za simuliranog klijenta, od prikupljanja zahtjeva do završne prezentacije i primopredaje. Transkripte pretvara u sažetke i ključne točke u kojima svaka tvrdnja vodi na svoj izvor.</span></p></div><div class="lane"><i style="--a:0;--b:4"></i></div></li>
     <li class="axis" aria-hidden="true"><div><span><span lang="en">Oct 2026</span><span lang="hr">Lis 2026.</span></span><span><span lang="en">Nov</span><span lang="hr">Stu</span></span><span><span lang="en">Dec</span><span lang="hr">Pro</span></span><span><span lang="en">Jan 2027</span><span lang="hr">Sij 2027.</span></span></div></li>
   </ol>
   <h3><span lang="en">Education</span><span lang="hr">Obrazovanje</span></h3>
   <ol class="time short" id="time">
-    <li><div><strong><span lang="en">MSc Data Science</span><span lang="hr">Diplomski studij znanosti o podacima</span></strong><span class="meta"><span lang="en">FER, University of Zagreb, 2026 to 2028</span><span lang="hr">FER, Sveučilište u Zagrebu, 2026. – 2028.</span></span></div><div class="lane"><i style="--a:2026.75;--b:2028.5"></i></div></li>
+    <li id="msc" data-areas="1 2"><div><strong><span lang="en">MSc Data Science</span><span lang="hr">Diplomski studij znanosti o podacima</span></strong><span class="meta"><span lang="en">FER, University of Zagreb, 2026 to 2028</span><span lang="hr">FER, Sveučilište u Zagrebu, 2026. – 2028.</span></span></div><div class="lane"><i style="--a:2026.75;--b:2028.5"></i></div></li>
     <li><div><strong><span lang="en">BSc Computing</span><span lang="hr">Prijediplomski studij računarstva</span></strong><span class="meta"><span lang="en">FER, University of Zagreb, 2023 to 2026, univ.&nbsp;bacc.&nbsp;ing.&nbsp;comp.</span><span lang="hr">FER, Sveučilište u Zagrebu, 2023. – 2026., univ.&nbsp;bacc.&nbsp;ing.&nbsp;comp.</span></span></div><div class="lane"><i style="--a:2023.75;--b:2026.75"></i></div></li>
     <li class="early"><div><strong><span lang="en">Science and Mathematics</span><span lang="hr">Prirodoslovno-matematički smjer</span></strong><span class="meta"><span lang="en">Gimnazija Pula, 2019 to 2023</span><span lang="hr">Gimnazija Pula, 2019. – 2023.</span></span></div><div class="lane"><i style="--a:2019.67;--b:2023.4"></i></div></li>
     <li class="more"><button type="button" id="more" aria-expanded="false" aria-controls="time"><span class="open"><span lang="en">View more</span><span lang="hr">Prikaži više</span></span><span class="shut"><span lang="en">View less</span><span lang="hr">Prikaži manje</span></span></button></li>
     <li class="axis" aria-hidden="true"><div><span class="early">2019</span><span class="early">2020</span><span class="early">2021</span><span class="early">2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span></div></li>
   </ol>
 </section>
+
+<div class="upto" id="upto"><div class="wrap"><div class="up"><div class="up-head"><h2><span lang="en">What I'm up to</span><span lang="hr">Čime se bavim</span></h2>
+<p><span lang="en">December 2026</span><span lang="hr">Prosinac 2026.</span></p>
+</div>
+<div class="cols"><section><h3><span lang="en">Right now</span><span lang="hr">Upravo sada</span></h3><ul><li><b><span lang="en">Internship at Infinum</span><span lang="hr">Praksa u Infinumu</span></b><small><span lang="en">Forward Deployed Engineering Academy, until January 2027</span><span lang="hr">Forward Deployed Engineering Academy, do siječnja 2027.</span></small></li>
+<li><b><span lang="en">First year of my MSc</span><span lang="hr">Prva godina diplomskog studija</span></b><small><span lang="en">Data Science at FER</span><span lang="hr">Znanost o podacima na FER-u</span></small></li>
+<li><b><a href="cadence/index.html">Cadence</a></b><small><span lang="en">Testing it, and learning to read sheet music with it</span><span lang="hr">Testiram je i uz nju učim čitati note</span></small></li>
+</ul>
+</section>
+<section><h3><span lang="en">Recently finished</span><span lang="hr">Nedavno završeno</span></h3><ul><li><b><a href="phispy/index.html">PhiSpy</a></b><small><span lang="en">Finished on Christmas Day 2026</span><span lang="hr">Završen na Božić 2026.</span></small></li>
+<li><b><span lang="en">Portfolio website</span><span lang="hr">Portfolio stranica</span></b><small><span lang="en">Online since December 2026</span><span lang="hr">Na internetu od prosinca 2026.</span></small></li>
+<li><b><span lang="en">FER's stand at Smotra</span><span lang="hr">Štand FER-a na Smotri</span></b><small><span lang="en">Visitors tried my sign language app, and our team won 1st place</span><span lang="hr">Posjetitelji su isprobali moju aplikaciju za znakovni jezik, a naš je tim osvojio 1. mjesto</span></small></li>
+</ul>
+</section>
+<section><h3><span lang="en">Up next</span><span lang="hr">Sljedeće</span></h3><ul><li><b><span lang="en">A cybersecurity project</span><span lang="hr">Projekt iz kibernetičke sigurnosti</span></b><small><span lang="en">I'm working on it over the winter holidays</span><span lang="hr">Radim na njemu tijekom zimskih praznika</span></small></li>
+<li><b><span lang="en">Cadence that listens</span><span lang="hr">Cadence koja sluša</span></b><small><span lang="en">I play, and it writes down the notes</span><span lang="hr">Ja sviram, a ona zapisuje note</span></small></li>
+<li><b><span lang="en">More on-site experience</span><span lang="hr">Još iskustva uživo</span></b><small><span lang="en">Solving real problems together with a team</span><span lang="hr">Rješavanje stvarnih problema zajedno s timom</span></small></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</div>
 </main>
 
 <footer class="end"><div class="wrap">
@@ -120,6 +156,7 @@ document.documentElement.dataset.theme=t==='dark'?'dark':'light'}
 <script src="site.js?v=4f529385"></script>
 <script src="game.js?v=4d3e3bef"></script>
 <script src="functions.js?v=e54bab96"></script>
-<script src="interests.js?v=8fe8b2cc"></script>
+<script src="interests.js?v=c331a83b"></script>
+<script src="about.js?v=cceed135"></script>
 </body>
 </html>

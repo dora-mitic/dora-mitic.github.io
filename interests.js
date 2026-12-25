@@ -1,4 +1,5 @@
-// Areas of interest, as tickets whose stub tears off
+// Areas of interest, as tickets whose stub tears off. A torn ticket is a chosen area: everything on the page
+// with its number in data-areas is listed under the tickets
 {
 const AREAS=[{en:'Machine learning',hr:'Strojno učenje'},{en:'Data science',hr:'Znanost o podacima'},{en:'Applied mathematics',hr:'Primijenjena matematika'},{en:'Cybersecurity',hr:'Kibernetička sigurnost'}];
 const sec=document.getElementById('areas'),body=sec.querySelector('.areas-body'),lang=()=>document.documentElement.lang,name=i=>AREAS[i][lang()];
@@ -17,7 +18,7 @@ const ART=(()=>{
 const art=i=>`<svg class="art" viewBox="0 0 120 120" aria-hidden="true">${ART[i]}</svg>`;
 
 // ---------- tearing the tickets ----------
-// a click snaps the stub off along the dashed line, which comes back by itself after BACK ms, or on the next click
+// a click snaps the stub off along the dashed line, the next click brings it back
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let sound=true;try{sound=localStorage.sound!=='off'}catch{}
 
@@ -30,28 +31,64 @@ let ac;const play=()=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();
     g.gain.setValueAtTime(.0001,u);g.gain.exponentialRampToValueAtTime(vol,u+.004);g.gain.exponentialRampToValueAtTime(.0001,u+len);o.connect(g).connect(out);o.start(u);o.stop(u+len+.01)}}catch{}};
 
 const EASE='cubic-bezier(.4,0,.2,1)';
-const BACK=3000;
-const tear=btn=>{clearTimeout(btn.back);btn.back=setTimeout(()=>mend(btn),BACK);const [a,b]=btn.children,h=btn.offsetHeight,w=a.offsetWidth;
+const picked=new Set();
+const cutOff=btn=>{const [a,b]=btn.children,h=btn.offsetHeight,w=a.offsetWidth;
   // a clean perforated edge: one small even wave, cut into both halves so they match
   const waves=Math.round(h/9),line=[];for(let k=0;k<=waves*8;k++)line.push([6+2*Math.cos(k/8*2*Math.PI),k/(waves*8)*h]);
   const cut=(x0,far)=>`polygon(${far}px 0,${line.map(([x,y])=>`${(x0+x).toFixed(1)}px ${y.toFixed(1)}px`).join(',')},${far}px ${h}px)`;
   a.style.clipPath=cut(w-12,0);b.style.clipPath=cut(0,b.offsetWidth);
-  btn.classList.add('torn');btn.setAttribute('aria-pressed','true');play();if(calm.matches)return;
+  btn.classList.add('torn');btn.setAttribute('aria-pressed','true')};
+const tear=btn=>{cutOff(btn);play();if(calm.matches)return;const b=btn.children[1];
   // it snaps free with the click, then glides off
   b.animate([{transform:'none',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translate(9px,-2px) rotate(3deg)',opacity:1,offset:.32,easing:'cubic-bezier(.4,0,.7,.6)'},{transform:'translate(26px,34px) rotate(8deg)',opacity:0}],{duration:460})};
-const mend=btn=>{clearTimeout(btn.back);const [a,b]=btn.children;btn.classList.remove('torn');btn.setAttribute('aria-pressed','false');a.style.clipPath=b.style.clipPath='';b.getAnimations().forEach(x=>x.cancel());
+const mend=btn=>{const [a,b]=btn.children;btn.classList.remove('torn');btn.setAttribute('aria-pressed','false');a.style.clipPath=b.style.clipPath='';b.getAnimations().forEach(x=>x.cancel());
   if(!calm.matches)b.animate([{transform:'translateX(28px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:EASE})};
-const tearing=()=>body.querySelectorAll('button').forEach(btn=>{btn.setAttribute('aria-pressed','false');btn.onclick=()=>btn.classList.contains('torn')?mend(btn):tear(btn)});
+const tickets=()=>[...body.querySelectorAll('.a-tickets button')];
+const tearing=()=>tickets().forEach((btn,i)=>{btn.setAttribute('aria-pressed','false');if(picked.has(i+1))cutOff(btn);
+  btn.onclick=()=>{if(picked.delete(i+1))mend(btn);else{picked.add(i+1);tear(btn)}show()}});
+// the torn edge is measured in pixels, so it is cut again when the size changes
+const recut=()=>tickets().forEach(btn=>{if(btn.classList.contains('torn')){btn.children[0].style.clipPath=btn.children[1].style.clipPath='';cutOff(btn)}});
+addEventListener('resize',recut);
+
+// ---------- what belongs to the chosen areas ----------
+const both=(en,hr)=>`<span lang="en">${en}</span><span lang="hr">${hr}</span>`;
+const found=document.createElement('div');found.className='found';found.setAttribute('role','status');body.after(found);
+// why each entry belongs to an area, only with facts from its page or the CV
+const WHY={
+  'kad-se-male-ruke-sloze/index.html':{1:both('A neural network that reads 86.9% of letters correctly on people it had never seen, compared with two other models','Neuronska mreža koja točno čita 86,9&nbsp;% slova kod osoba koje nikad nije vidjela, uspoređena s još dva modela'),2:both('More than 60,000 samples, tested person by person','Više od 60.000 uzoraka, testirano osobu po osobu')},
+  'phispy/index.html':{1:both('Computer vision with OpenCV, MediaPipe and Grounding DINO','Računalni vid uz OpenCV, MediaPipe i Grounding DINO'),2:both('33 buildings compared with a poll of 2,214 people, with the test plan written in advance','33 zgrade uspoređene s anketom na 2.214 ljudi, uz unaprijed napisan plan testiranja'),3:both('The golden ratio, Fibonacci numbers and correlation','Zlatni rez, Fibonaccijevi brojevi i korelacija')},
+  'braids-on-geek/index.html':{3:both('The braid group, permutations and Burau matrices','Grupa pletenica, permutacije i Burauove matrice')},
+  '#infinum':{1:both('An AI meeting notetaker with semantic search and automated evaluation','AI alat za bilješke sa sastanaka, sa semantičkim pretraživanjem i automatskom evaluacijom')}};
+const work=[...document.querySelectorAll('[data-areas]')].map(el=>{const type=el.matches('.item')?'project':el.closest('#work')?'job':'degree';return{el,type,areas:el.dataset.areas.split(' ').map(Number),href:type==='project'?el.getAttribute('href'):'#'+el.id,
+  title:el.querySelector('h3,strong').innerHTML,note:el.querySelector(type==='project'?'.meta em':'span.meta').innerHTML}});
+// projects without a page yet. On the receipt they are highlighted and lead to What I'm up to.
+// When one gets its page, delete it here and put data-areas on its item in index.html
+const SOON=[{areas:[4],title:both('A cybersecurity project','Projekt iz kibernetičke sigurnosti')}];
+work.push(...SOON.map(s=>({...s,type:'soon'})));
+// printed on each ticket, so it shows at once that there is more behind some areas than others
+const count=ws=>{const c=t=>ws.filter(w=>w.type===t).length,p=c('project'),en=[],hr=[];
+  if(p){en.push(p+(p===1?' project':' projects'));hr.push(p+(p%10===1&&p%100!==11?' projekt':p%10>1&&p%10<5&&(p%100<12||p%100>14)?' projekta':' projekata'))}
+  if(c('job')){en.push('work experience');hr.push('radno iskustvo')}if(c('degree')){en.push('degree');hr.push('studij')}
+  const s=c('soon');if(s){en.push(p?s+' in the works':s+(s===1?' project':' projects')+' in the works');hr.push(p?s+' u pripremi':s+(s===1?' projekt':s<5?' projekta':' projekata')+' u pripremi')}
+  return en.length?both(en.join(', '),hr.join(', ')):both('An interest for now','Zasad samo interes')};
+const behind=n=>count(work.filter(w=>w.areas.includes(n)));
+const HINT=`<p>${both('Tear a ticket or two to see the related projects, experience and education.','Otkini jednu ili dvije karte i pogledaj povezane projekte, iskustvo i obrazovanje.')}</p>`;
+const mine=n=>work.filter(w=>w.areas.includes(n)),why=(w,n)=>WHY[w.href]?.[n]??w.note;
+// a receipt as wide as the tickets, with a column for each torn one
+const show=()=>{
+  if(!picked.size){found.innerHTML=HINT;return}
+  found.innerHTML='<div class="receipt"><div>'+[...picked].sort().map(n=>`<section><h3>${name(n-1)}</h3><ul>${mine(n).map(w=>w.type==='soon'?`<li class="soon"><a href="#upto"><strong>${w.title}</strong><small>${both('In the works. <u>See what I’m up to...</u>','U pripremi. <u>Pogledaj čime se bavim...</u>')}</small></a></li>`:`<li><a href="${w.href}"><strong>${w.title}</strong><small>${why(w,n)}</small></a></li>`).join('')}</ul><p>${behind(n)}</p></section>`).join('')+`</div></div><button type="button">${both('Put the tickets back together','Spoji karte')}</button>`;
+  found.querySelector('button').onclick=()=>{const first=Math.min(...picked);tickets().forEach(btn=>{if(btn.classList.contains('torn'))mend(btn)});picked.clear();show();tickets()[first-1].focus({preventScroll:true})}};
 
 const mute=document.getElementById('sound'),muteWords=()=>{const hr=lang()==='hr';mute.hidden=!/^tickets/.test(sec.dataset.style);mute.classList.toggle('off',!sound);mute.title=sound?(hr?'Isključi zvuk':'Mute'):(hr?'Uključi zvuk':'Sound on');mute.setAttribute('aria-label',mute.title);};
 mute.onclick=()=>{sound=!sound;try{localStorage.sound=sound?'on':'off'}catch{}muteWords();dispatchEvent(new Event('soundchange'))};
 addEventListener('soundchange',()=>{try{sound=localStorage.sound!=='off'}catch{}muteWords()});
 
 const STYLES={
-  tickets:()=>{list('tickets',i=>`<button type="button"><div class="half a"><div class="main"><i aria-hidden="true">${i+1}</i><span>${name(i)}</span></div></div><div class="half b"><div class="stub">${art(i)}</div></div></button>`);tearing()},
+  tickets:()=>{list('tickets',i=>`<button type="button"><div class="half a"><div class="main"><i aria-hidden="true">${i+1}</i><span>${name(i)}<small>${behind(i+1)}</small></span></div></div><div class="half b"><div class="stub">${art(i)}</div></div></button>`);tearing()},
   // KEEP: the stamps are saved for a future section (see them at index.html?areas=stamps)
   stamps:()=>list('stamps',i=>`<div>${art(i)}<i aria-hidden="true">${i+1}</i><span>${name(i)}</span></div>`)};
-const use=k=>{sec.dataset.style=k;STYLES[k]();muteWords()};
+const use=k=>{sec.dataset.style=k;STYLES[k]();found.hidden=k!=='tickets';show();muteWords()};
 const asked=new URLSearchParams(location.search).get('areas');use(Object.hasOwn(STYLES,asked||'')?asked:'tickets');
 addEventListener('langchange',()=>use(sec.dataset.style));
 }
