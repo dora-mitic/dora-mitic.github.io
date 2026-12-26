@@ -135,6 +135,8 @@ section>h3{margin-top:40px;font-size:24px;line-height:32px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:32px}
 .split p+p,.prose p+p{margin-top:12px}
 .split p,.prose p{color:var(--second)}
+/* article text is justified by default, small notes are not */
+:is(.split,.prose) p:not(.meta){text-align:justify;hyphens:auto}
 .steps{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .steps li{border-top:2px solid var(--strong);padding-top:16px;color:var(--second)}
 .steps b{display:block;font:500 20px/28px var(--serif);color:var(--ink)}
