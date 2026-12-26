@@ -65,11 +65,15 @@ const work=[...document.querySelectorAll('[data-areas]')].map(el=>{const type=el
 // When one gets its page, delete it here and put data-areas on its item in index.html
 const SOON=[{areas:[4],title:both('A cybersecurity project','Projekt iz kibernetičke sigurnosti')}];
 work.push(...SOON.map(s=>({...s,type:'soon'})));
+// courses, listed in What I'm up to. When one is finished, change its note
+const COURSES=[{areas:[4],title:both('Ethical Hacker course','Tečaj Ethical Hacker'),note:both('In progress, with Cisco Networking Academy','U tijeku, uz Cisco Networking Academy')}];
+work.push(...COURSES.map(c=>({...c,type:'course',href:'#upto'})));
 // printed on each ticket, so it shows at once that there is more behind some areas than others
 const count=ws=>{const c=t=>ws.filter(w=>w.type===t).length,p=c('project'),en=[],hr=[];
   if(p){en.push(p+(p===1?' project':' projects'));hr.push(p+(p%10===1&&p%100!==11?' projekt':p%10>1&&p%10<5&&(p%100<12||p%100>14)?' projekta':' projekata'))}
   if(c('job')){en.push('work experience');hr.push('radno iskustvo')}if(c('degree')){en.push('degree');hr.push('studij')}
   const s=c('soon');if(s){en.push(p?s+' in the works':s+(s===1?' project':' projects')+' in the works');hr.push(p?s+' u pripremi':s+(s===1?' projekt':s<5?' projekta':' projekata')+' u pripremi')}
+  const k=c('course');if(k){en.push(k+(k===1?' course':' courses'));hr.push(k+(k===1?' tečaj':' tečaja'))}
   return en.length?both(en.join(', '),hr.join(', ')):both('An interest for now','Zasad samo interes')};
 const behind=n=>count(work.filter(w=>w.areas.includes(n)));
 const HINT=`<p>${both('Tear a ticket or two to see the related projects, experience and education.','Otkini jednu ili dvije karte i pogledaj povezane projekte, iskustvo i obrazovanje.')}</p>`;
