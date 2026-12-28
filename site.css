@@ -91,6 +91,12 @@ section{padding-block:96px 0}
 .matrix::before,.end::before{content:"";position:absolute;inset:0;color:#ffffff12;background:var(--grid);background-size:32px 32px}
 .matrix math{position:relative}
 
+/* badges for awards (filled) and recognitions such as a final thesis (add the class outline). At most two on a project card */
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border:1.5px solid var(--fill);border-radius:8px;background:var(--fill);color:var(--on);font:500 14px/20px "Instrument Sans",system-ui,sans-serif}
+.badge svg{flex:none}.badge.outline{border-color:var(--wine);background:none;color:var(--wine)}
+.top .badges{margin:24px 0 0}.top .badges+h1{margin-top:12px}
+
 .time{margin-top:12px;position:relative;--lane:464px}.time li.axis{padding:0;border-top-color:var(--ink)}
 section>h3{margin-top:40px;font-size:24px;line-height:32px}
 .time li,.axis{display:grid;grid-template-columns:432px 1fr;gap:32px;align-items:center}
