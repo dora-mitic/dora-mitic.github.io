@@ -11,8 +11,7 @@ const ART=(()=>{
   L.forEach(([,ys],i)=>{if(L[i+1])ys.forEach(a=>L[i+1][1].forEach(b=>net+=`M${X[i]} ${a}L${X[i+1]} ${b}`));ys.forEach(y=>dots+=`<circle class="solid" cx="${X[i]}" cy="${y}" r="7"/>`)});
   let bars='',bell='M8 98';for(let i=0;i<9;i++){const h=62*Math.exp(-(((i-4)/2.1)**2)/2);bars+=`<rect class="solid" opacity=".45" x="${13+i*10.6}" y="${98-h}" width="8" height="${h}"/>`}
   for(let x=8;x<=112;x+=2)bell+=`L${x} ${(98-70*Math.exp(-(((x-60)/22)**2)/2)).toFixed(1)}`;
-  let rose='';for(let k=0;k<=360;k++){const a=k*Math.PI/180,r=44*Math.cos(7*a);rose+=(k?'L':'M')+(60+r*Math.cos(a-Math.PI/2)).toFixed(1)+' '+(60+r*Math.sin(a-Math.PI/2)).toFixed(1)}
-  return[`<path d="${net}"/>${dots}`,`${bars}<path d="${bell}"/><path d="M6 98H114"/>`,`<circle cx="60" cy="60" r="50"/><path d="${rose}"/>`,
+  return[`<path d="${net}"/>${dots}`,`${bars}<path d="${bell}"/><path d="M6 98H114"/>`,'<path d="M96 36V14H22V20L58 60L22 100V106H96V84H90C89 93 85 95 77 95H42L73 60L42 25H77C85 25 89 27 90 36Z"/>',
     '<path d="M60 12L100 26V58C100 84 82 100 60 110C38 100 20 84 20 58V26Z"/><circle class="solid" cx="60" cy="52" r="10"/><path class="solid" d="M56 58H64L68 80H52Z"/>'];
 })();
 const art=i=>`<svg class="art" viewBox="0 0 120 120" aria-hidden="true">${ART[i]}</svg>`;

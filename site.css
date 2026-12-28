@@ -1,7 +1,7 @@
-:root{color-scheme:light;--bg:#fff;--fill:#6b1a2f;--fill2:#4f1122;--strong:#6b1a2f;--accent:#6b1a2f;--under:#6b1a2f66;--bar:#d3a9b4;--track:#1e17190d;--gridc:#6b1a2f17;--on:#fff;--end:#6b1a2f;--l1:#6b1a2f;--l2:#a8324a;--lit:#a8324a;--dot:#e6c3cb;--field1:#6b1a2f;--field:#c9929f;--ink:#1e1719;--second:#574a4d;--muted:#6f6165;--line:#1e17191a;--plane:#f8f0f2;--red:#a8324a;--rose:#e6c3cb;--ease:cubic-bezier(.22,1,.36,1);--wine:#6b1a2f;--serif:"STIX Two Text","Times New Roman",serif;
+:root{color-scheme:light;--gold:#8a6100;--bg:#fff;--fill:#6b1a2f;--fill2:#4f1122;--strong:#6b1a2f;--accent:#6b1a2f;--under:#6b1a2f66;--bar:#d3a9b4;--track:#1e17190d;--gridc:#6b1a2f17;--on:#fff;--end:#6b1a2f;--l1:#6b1a2f;--l2:#a8324a;--lit:#a8324a;--dot:#e6c3cb;--field1:#6b1a2f;--field:#c9929f;--ink:#1e1719;--second:#574a4d;--muted:#6f6165;--line:#1e17191a;--plane:#f8f0f2;--red:#a8324a;--rose:#e6c3cb;--ease:cubic-bezier(.22,1,.36,1);--wine:#6b1a2f;--serif:"STIX Two Text","Times New Roman",serif;
 --grid:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px)}
 /* dark mode is the light footer turned into a whole page: dark wine, cream (the light theme's background) for text and lines, red for details */
-:root[data-theme=dark]{color-scheme:dark;--bg:#330b16;--plane:#3f0f1d;--ink:#f8f0f2;--second:#dccbcf;--muted:#bfa3aa;--line:#f8f0f224;--wine:#f8f0f2;--fill:#a8324a;--fill2:#8a2239;--strong:#f8f0f2;--accent:#f8f0f2;--under:#f8f0f280;--bar:#a8324a;--track:#f8f0f21a;--gridc:#f8f0f20f;--on:#f8f0f2;--end:#6b1a2f;--l1:#f8f0f2;--l2:#c23a55;--lit:#f8f0f2;--dot:#6b2537;--field1:#c23a55;--field:#8a5562}
+:root[data-theme=dark]{color-scheme:dark;--gold:#ffc46b;--bg:#330b16;--plane:#3f0f1d;--ink:#f8f0f2;--second:#dccbcf;--muted:#bfa3aa;--line:#f8f0f224;--wine:#f8f0f2;--fill:#a8324a;--fill2:#8a2239;--strong:#f8f0f2;--accent:#f8f0f2;--under:#f8f0f280;--bar:#a8324a;--track:#f8f0f21a;--gridc:#f8f0f20f;--on:#f8f0f2;--end:#6b1a2f;--l1:#f8f0f2;--l2:#c23a55;--lit:#f8f0f2;--dot:#6b2537;--field1:#c23a55;--field:#8a5562}
 :root[data-theme=dark] .links .mail{background:#f8f0f2;color:#4a1222}:root[data-theme=dark] .links .mail:hover{background:#e6d3d8}
 :root[data-theme=dark] :is(.matrix){background:#6b1a2f}
 :root[data-theme=dark] .skills dt{color:var(--ink)}:root[data-theme=dark] :is(.skills dd,.contact .links){color:var(--second)}
@@ -91,11 +91,16 @@ section{padding-block:96px 0}
 .matrix::before,.end::before{content:"";position:absolute;inset:0;color:#ffffff12;background:var(--grid);background-size:32px 32px}
 .matrix math{position:relative}
 
-/* badges for awards (filled) and recognitions such as a final thesis (add the class outline). At most two on a project card */
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border:1.5px solid var(--fill);border-radius:8px;background:var(--fill);color:var(--on);font:500 14px/20px "Instrument Sans",system-ui,sans-serif}
-.badge svg{flex:none}.badge.outline{border-color:var(--wine);background:none;color:var(--wine)}
-.top .badges{margin:24px 0 0}.top .badges+h1{margin-top:12px}
+/* an award: a gold medal and one line, always in space that is already there, so a card or header keeps its size.
+   Wide screens: near the right edge, level with the last line. Narrower: a label on the photo (the copy in .frame), and on a project page under the tools.
+   The medal is Tabler Icons "award" (MIT) */
+.prize{position:absolute;right:40px;bottom:-3px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:500 15px/20px "Instrument Sans",system-ui,sans-serif;color:var(--gold)}
+.prize svg{flex:none;width:22px;height:24px}
+.item>div:first-child:has(.prize),.top .wrap:has(.prize),.frame{position:relative}.frame .prize{display:none}
+.top .prize{bottom:0;font-size:17px;line-height:22px}.top .prize svg{width:28px;height:30px}
+@media(max-width:1099px){.item>div>.prize{display:none}.item .frame .prize{display:inline-flex;z-index:3;left:12px;right:auto;top:12px;bottom:auto;padding:5px 12px 5px 9px;border-radius:8px;background:#6b1a2f;color:#ffc46b}
+ .top .prize{left:0;right:auto;bottom:-46px;font-size:16px}.top .prize svg{width:26px;height:28px}}
+@media(max-width:820px){.frame{order:-1}}
 
 .time{margin-top:12px;position:relative;--lane:464px}.time li.axis{padding:0;border-top-color:var(--ink)}
 section>h3{margin-top:40px;font-size:24px;line-height:32px}
