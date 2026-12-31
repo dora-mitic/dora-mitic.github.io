@@ -70,6 +70,10 @@ a:hover{text-decoration-color:currentColor}
 #pause svg{fill:currentColor}
 
 section{padding-block:96px 0}
+/* A grid behind the projects. Its 45px squares fit the page: the list is 24 wide and each project 7 high. The summary has white behind each line, so it stays easy to read. */
+.projects{position:relative;isolation:isolate;padding-top:84px;--sq:#0000001f}:root[data-theme=dark] .projects{--sq:#ffffff1f}
+.projects::before{content:"";position:absolute;z-index:-1;inset:0 auto -45px 50%;width:100vw;margin-left:-50vw;color:var(--sq);background:var(--grid);background-size:45px 45px;background-position:calc(50vw - min(540px,50vw - 24px)) var(--sy,0px)}
+.projects .item p:not(.meta){color:var(--ink);font-weight:500}.projects .item p:not(.meta)>span{padding:2px 6px;margin-left:-6px;background:var(--bg);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .list{margin-top:32px;border-bottom:1px solid var(--line)}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px 56px;align-items:center;padding-block:32px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .item h3{font-size:44px;line-height:52px;letter-spacing:-.02em;transition:color 300ms var(--ease)}
@@ -179,7 +183,7 @@ section>h3{margin-top:40px;font-size:24px;line-height:32px}
  .face{margin-top:0;grid-row:1;grid-column:1;justify-self:center}
  .plot{height:200px}
  .fn{padding-top:0;flex-wrap:wrap}.gaming .face{opacity:1}#game{gap:8px;top:-14px}#game b{font-size:20px;line-height:26px}#game .final{display:none}.gaming .gbar{flex:1 1 60%;margin:0}
- section{padding-top:64px}
+ section{padding-top:64px}.projects{padding-top:59px;--sy:0px}
  h2{font-size:40px;line-height:44px}
  .item{grid-template-columns:minmax(0,1fr)}
  .show{order:-1}
