@@ -14,7 +14,7 @@ img,svg{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}
 h1{font-size:clamp(60px,10vw,120px);line-height:1;letter-spacing:-.04em;color:var(--wine);white-space:nowrap}
 .degree{margin-top:12px;font:500 20px/28px var(--serif);color:var(--second)}
-h2{font-size:40px;line-height:48px;letter-spacing:-.02em}
+h2{font-size:60px;line-height:64px;letter-spacing:-.03em}main>section:not(.areas) h2{color:var(--wine)}
 h3{font-size:28px;line-height:36px;letter-spacing:-.01em}
 a{color:var(--wine);text-decoration-color:var(--under);text-underline-offset:4px;transition:text-decoration-color 250ms var(--ease)}
 a:hover{text-decoration-color:currentColor}
@@ -92,14 +92,13 @@ section{padding-block:96px 0}
 .matrix math{position:relative}
 
 /* an award: a gold medal and one line, always in space that is already there, so a card or header keeps its size.
-   Wide screens: near the right edge, level with the last line. Narrower: only the medal, beside the title (the words stay for screen readers), and on a project page under the tools.
+   Wide screens: near the right edge, level with the last line. Narrower: only the medal, beside the title (the words stay for screen readers), while a project page gives the full name of the award under the tools.
    The medal is Tabler Icons "award" (MIT) */
 .prize{position:absolute;right:40px;bottom:-3px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:500 15px/20px "Instrument Sans",system-ui,sans-serif;color:var(--gold)}
 .prize svg{flex:none;width:22px;height:24px}
-.item>div:first-child:has(.prize),.top .wrap:has(.prize){position:relative}
-.top .prize{bottom:0;font-size:17px;line-height:22px}.top .prize svg{width:28px;height:30px}
-@media(max-width:1099px){.item>div:has(.prize) h3{padding-right:32px}.item .prize{right:0;top:6px;bottom:auto}.item .prize svg{width:26px;height:28px}.item .prize>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .top .prize{left:0;right:auto;bottom:-46px;font-size:16px}.top .prize svg{width:26px;height:28px}}
+.item>div:first-child:has(.prize){position:relative}
+.top .prize{position:static;display:flex;align-items:flex-start;gap:14px;margin-top:28px;white-space:normal;font-weight:400;font-size:16px;line-height:24px}.top .prize svg{width:40px;height:43px}.top .prize b{display:block;font-weight:500;font-size:18px;line-height:24px;text-wrap:balance}.top .prize>span>span{color:var(--second)}
+@media(max-width:1099px){.item>div:has(.prize) h3{padding-right:32px}.item .prize{right:0;top:6px;bottom:auto}.item .prize svg{width:26px;height:28px}.item .prize>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 
 .time{margin-top:12px;position:relative;--lane:464px}.time li.axis{padding:0;border-top-color:var(--ink)}
@@ -181,7 +180,7 @@ section>h3{margin-top:40px;font-size:24px;line-height:32px}
  .plot{height:200px}
  .fn{padding-top:0;flex-wrap:wrap}.gaming .face{opacity:1}#game{gap:8px;top:-14px}#game b{font-size:20px;line-height:26px}#game .final{display:none}.gaming .gbar{flex:1 1 60%;margin:0}
  section{padding-top:64px}
- h2{font-size:32px;line-height:40px}
+ h2{font-size:40px;line-height:44px}
  .item{grid-template-columns:minmax(0,1fr)}
  .show{order:-1}
  .item h3{font-size:32px;line-height:40px}

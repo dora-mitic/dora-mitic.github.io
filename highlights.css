@@ -18,7 +18,7 @@
 .story{padding-top:64px}.story .split{align-items:center;margin-top:72px}.story .split:first-child{margin-top:0}.story .split p{font-size:19px;line-height:31px}.story .split p+p{margin-top:16px}
 .story figure a{display:block;cursor:zoom-in}.story .split img{aspect-ratio:4/3;object-fit:cover;object-position:50% 35%}
 .story video{display:block;width:100%;height:auto;border-radius:12px;background:#000}.story .tall{justify-self:center;width:min(360px,100%)}
-.story>h2{margin-top:96px}.story .gallery{columns:3}
+.story>h2{margin-top:96px;font-size:44px;line-height:52px;color:var(--wine)}.story .gallery{columns:3}
 /* the big photos are polaroids held by a strip of tape, with room for a few words under the photo */
 .pola{--ink:#1e1719;--muted:#6f6165;--strong:#6b1a2f;--under:#6b1a2f66;position:relative;padding:14px 14px 0;background:#fff;border-radius:3px;box-shadow:0 0 0 1px #1e171912,0 2px 4px #1e17191a,0 14px 32px #1e171924;rotate:-2deg}.pola.other{rotate:1.6deg}
 [data-theme=dark] .pola{background:#f8f0f2;box-shadow:0 2px 4px #0003,0 14px 32px #0005}
@@ -38,6 +38,6 @@
 .story .split .said{min-height:42px;margin:0;padding:18px 0 0;font:500 19px/24px var(--serif);text-align:center;color:var(--ink)}
 @media(max-width:820px){
  .hl{gap:48px}.hl a,.hl a.flip{display:block}.hl .reel{height:auto;aspect-ratio:4/3}.hl .tale{padding-top:20px}.hl h3{margin-top:8px;font-size:46px;line-height:48px}.hl .dashes{margin-top:8px}
- .story{padding-top:32px}.story .split{gap:24px;margin-top:48px}.story .split figure{order:2}.story .split p{font-size:17px;line-height:28px;text-align:left}.story>h2{margin-top:64px}.story .gallery{columns:2;column-gap:10px}.story .gallery figure{margin-bottom:10px}
+ .story{padding-top:32px}.story .split{gap:24px;margin-top:48px}.story .split figure{order:2}.story .split p{font-size:17px;line-height:28px;text-align:left}.story>h2{margin-top:64px;font-size:34px;line-height:40px}.story .gallery{columns:2;column-gap:10px}.story .gallery figure{margin-bottom:10px}
  .pola{padding:10px 10px 0;rotate:-1.2deg}.pola.other{rotate:1deg}.story .split .pola figcaption{min-height:58px;font-size:17px;line-height:22px}
 }
