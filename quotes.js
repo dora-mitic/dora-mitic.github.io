@@ -5,6 +5,5 @@
 //   who          who said it and the year
 const QUOTES=[
   {en:'What I _cannot_ *create,* I do not *understand.*', hr:'Ono što _ne_ mogu *stvoriti,* ne *razumijem.*', who:{en:'Richard Feynman, left on his blackboard in 1988', hr:'Richard Feynman, ostalo na njegovoj ploči 1988.'}},
-  {en:'I am going to *succeed* because I am *crazy.*', hr:'*Uspjet* ću jer sam *luda.*', who:{en:'Dora Mitić, 2026', hr:'Dora Mitić, 2026.'}},
   {en:'Et tu, *Claude?*', hr:'Et tu, *Claude?*', who:{en:'Dora Mitić, 2026', hr:'Dora Mitić, 2026.'}},
 ];
