@@ -16,8 +16,8 @@ S = "https://doramitic.com/"
 FILES = {"en": "Dora-Mitic-CV-EN.pdf", "hr": "Dora-Mitic-Zivotopis-HR.pdf"}
 SMALLEST = 0.9  # below this the text is too small to read comfortably
 WORDS = {
-    "en": dict(title="Dora Mitić, CV", experience="Experience", projects="Projects", education="Education", skills="Skills", languages="Languages", awards="Awards and certificates", interests="Interests"),
-    "hr": dict(title="Dora Mitić, životopis", experience="Iskustvo", projects="Projekti", education="Obrazovanje", skills="Vještine", languages="Jezici", awards="Nagrade i certifikati", interests="Interesi"),
+    "en": dict(title="Dora Mitić, CV", experience="Experience", projects="Projects", education="Education", skills="Skills", languages="Languages", awards="Awards and certificates"),
+    "hr": dict(title="Dora Mitić, životopis", experience="Iskustvo", projects="Projekti", education="Obrazovanje", skills="Vještine", languages="Jezici", awards="Nagrade i certifikati"),
 }
 MONTHS = {
     "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
@@ -95,8 +95,7 @@ def page(l, cv, k, fit=False):
     right = (section("education", "".join(f'<div><b>{x(e["title"])}</b><p>{x(e["place"])}</p><p class="meta">{when(l, e["duration"])}</p></div>' for e in cv["education"]))
              + section("skills", "".join(f'<div><b>{x(g["title"])}</b><p>{some(g["skills"])}</p></div>' for g in cv["skills"]))
              + section("languages", "".join(f'<p>{x(g["title"])}: {x(g["level"])}</p>' for g in cv["languages"]))
-             + section("awards", "".join(f"<div><p>{x(a)}</p></div>" for a in cv["awards"]))
-             + section("interests", f'<p>{x(cv["interests"])}</p>'))
+             + section("awards", "".join(f"<div><p>{x(a)}</p></div>" for a in cv["awards"])))
     # finds the largest text size at which the page still ends 9 mm above the edge
     script = """<script>document.fonts.ready.then(()=>{const r=document.documentElement,m=document.querySelector('main'),end=287*96/25.4;let k=1.1;
 for(;k>.6;k-=.01){r.style.setProperty('--k',k);if(m.getBoundingClientRect().bottom<=end)break}r.dataset.fit=k.toFixed(2)})</script>""" if fit else ""
